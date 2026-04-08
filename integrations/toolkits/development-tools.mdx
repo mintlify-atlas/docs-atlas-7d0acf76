@@ -1,0 +1,85 @@
+---
+title: "Development tools"
+description: "Connect Elitea to GitHub, GitLab, Bitbucket, ADO Repos, OpenAPI, and other development toolkits."
+---
+
+Development toolkits give Elitea agents direct access to your code repositories, pull requests, issues, CI/CD pipelines, and API specifications.
+
+## GitHub
+
+The GitHub toolkit connects Elitea to your GitHub repositories. It supports reading files, managing issues and pull requests, and running semantic search on repository content via indexing.
+
+### Generating a GitHub token
+
+1. Log in to GitHub and go to **Settings → Developer settings → Personal access tokens → Tokens (classic)**.
+2. Click **Generate new token (classic)**.
+3. Give it a descriptive name (e.g., "Elitea Integration") and set an expiration date.
+4. Select the minimum required scopes:
+   - `repo` — for private/public repository access
+   - `read:user` — for basic user profile information
+   - `issues` — to manage issues (if needed)
+   - `pull_requests` — to manage PRs (if needed)
+5. Click **Generate token** and copy it immediately.
+
+<Warning>
+  Copy the token immediately — GitHub shows it only once. Store it securely; never commit it to version control.
+</Warning>
+
+### Configuring the GitHub toolkit in Elitea
+
+<Steps>
+  <Step title="Create a credential">
+    Go to **Credentials → + Create**. Select **GitHub** as the type. Paste your Personal Access Token and save.
+  </Step>
+  <Step title="Create a toolkit">
+    Go to **Toolkits → + Create**. Select **GitHub** as the type. Enter your repository URL (e.g., `https://github.com/your-org/your-repo`) and attach your GitHub credential.
+  </Step>
+  <Step title="Add to an agent">
+    In your agent's configuration, scroll to **Toolkits** and add the GitHub toolkit. The agent can now read files, list issues, create PRs, and more.
+  </Step>
+</Steps>
+
+### Available GitHub tools
+
+- Read file / list files in a repository
+- Create, update, and comment on issues
+- Create and review pull requests
+- Search code within a repository
+- Index repository content for semantic search
+
+## GitLab
+
+The GitLab toolkit provides similar capabilities for GitLab self-hosted and GitLab.com instances. Create a GitLab Personal Access Token with `api` scope, then follow the same credential → toolkit → agent workflow.
+
+**GitLab Org toolkit**: A separate toolkit for organization-level operations across multiple GitLab groups and projects.
+
+## Bitbucket
+
+Connects to Bitbucket Cloud or Server. Create a Bitbucket App Password with `Repositories: Read/Write` and `Issues: Read/Write` permissions.
+
+## ADO Repos
+
+Connects to Azure DevOps repositories. Use a Personal Access Token from Azure DevOps with `Code (Read & Write)` permissions. Supports pull requests, file access, and repository indexing.
+
+## OpenAPI
+
+The OpenAPI toolkit lets you connect Elitea to any service that has an OpenAPI (Swagger) specification. Upload or link your OpenAPI spec, and Elitea automatically discovers and exposes all defined endpoints as callable tools.
+
+**Use case:** Connect to internal APIs, third-party REST services, or any service with a documented OpenAPI spec — without writing custom code.
+
+## Custom toolkit
+
+The Custom toolkit lets you define arbitrary HTTP endpoints as tools. Specify the method, URL, headers, and request/response schema for each tool. Use this for services that don't have a pre-built Elitea integration.
+
+## Postman
+
+The Postman toolkit runs Postman collections through Elitea agents. Import your collection and environment, and agents can execute specific requests or entire collection runs.
+
+<CardGroup cols={2}>
+  <Card title="Toolkit overview" icon="toolbox" href="/integrations/toolkits/overview">
+    See all available Elitea toolkits.
+  </Card>
+  <Card title="Indexing guide" icon="database" href="/how-tos/indexing">
+    Use GitHub, GitLab, ADO Repos for semantic indexing.
+  </Card>
+</CardGroup>

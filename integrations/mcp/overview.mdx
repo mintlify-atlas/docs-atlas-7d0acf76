@@ -1,0 +1,46 @@
+---
+title: "MCP overview"
+description: "Connect Elitea to Model Context Protocol servers to extend agent and pipeline capabilities."
+---
+
+**Model Context Protocol (MCP)** is an open standard that lets AI systems connect to external tools and data sources. Elitea supports three MCP connection types, each suited to different deployment scenarios.
+
+## MCP connection types
+
+<CardGroup cols={3}>
+  <Card title="Server STDIO" icon="server" href="/integrations/mcp/server-stdio">
+    Connect VS Code and other clients to Elitea agents via a local STDIO process. Best for IDE integrations.
+  </Card>
+  <Card title="Client STDIO" icon="terminal" href="/integrations/mcp/client-stdio">
+    Run a local MCP server on your machine and connect Elitea to it as a client. Best for local tool access.
+  </Card>
+  <Card title="Remote MCP" icon="cloud" href="/integrations/mcp/remote-mcp">
+    Connect to a hosted MCP server over HTTP/SSE. Best for shared team tools and cloud-hosted capabilities.
+  </Card>
+</CardGroup>
+
+## How MCPs appear in Elitea
+
+MCPs are managed in the **MCPs** section of the sidebar. Each MCP entry shows:
+- Connection type (Server STDIO / Client STDIO / Remote)
+- Connection status (green = connected, red = unreachable)
+- Available tools provided by the MCP server
+
+Once added, an MCP appears as a participant you can add to Chat conversations, or as a toolkit you can use in Agents and Pipelines.
+
+## Prerequisites
+
+- For **Server STDIO**: Python 3.8+, `pipx`, and the `alita-mcp` package installed on your machine
+- For **Client STDIO**: A running local MCP server process
+- For **Remote MCP**: A hosted MCP server accessible over HTTPS
+- A **Personal Access Token** from **Settings → Personal Tokens**
+- Your **Project ID** from **Settings → AI Configuration**
+
+<CardGroup cols={2}>
+  <Card title="Server STDIO setup" icon="server" href="/integrations/mcp/server-stdio">
+    Set up Elitea as an MCP server for VS Code.
+  </Card>
+  <Card title="Remote MCP setup" icon="cloud" href="/integrations/mcp/remote-mcp">
+    Connect to a hosted remote MCP server.
+  </Card>
+</CardGroup>

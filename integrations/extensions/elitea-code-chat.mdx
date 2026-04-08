@@ -1,0 +1,68 @@
+---
+title: "Elitea Code Chat"
+description: "Chat-based IDE companion for VS Code and IntelliJ that connects directly to Elitea agents, prompts, and datasources."
+---
+
+<Warning>
+  **Elitea Code Chat is deprecated** and no longer actively developed. Existing functionality may still work, but compatibility with future IDE versions is not guaranteed. No further updates or bug fixes are planned.
+</Warning>
+
+**Elitea Code Chat** is an auxiliary GUI extension for VS Code and IntelliJ that works alongside Elitea Code. It provides a chat interface directly inside your IDE for interacting with Elitea agents, prompts, and datasources.
+
+## Prerequisites
+
+Elitea Code Chat requires **Elitea Code** to be installed and configured first:
+- VS Code: [Install Elitea Code](https://marketplace.visualstudio.com/items?itemName=ProjectAlita.AlitaCode)
+- IntelliJ: [Install Elitea Code](https://plugins.jetbrains.com/plugin/23040-alitacode)
+
+Follow the [Elitea Code setup guide](/integrations/extensions/elitea-code) before using Code Chat.
+
+## Installation
+
+<Tabs>
+  <Tab title="VS Code">
+    1. Go to **Extensions** in VS Code.
+    2. Search for **ELITEA Code Chat** and click **Install**.
+    3. After installation, the Elitea Code Chat icon appears in the left activity bar.
+  </Tab>
+  <Tab title="IntelliJ">
+    1. Go to **Settings → Plugins** in IntelliJ.
+    2. Search for **ELITEA Code Chat** and install it.
+    3. The chat panel appears in the IDE sidebar after a restart.
+  </Tab>
+</Tabs>
+
+## Using Code Chat
+
+Once installed, you can use chat triggers to add participants:
+
+| Trigger | Opens |
+|---------|-------|
+| `/` | Prompts tagged with `code` in Elitea |
+| `#` | Datasources tagged with `code` in Elitea |
+| `@` | Agents tagged with `code` in Elitea |
+
+<Note>
+  To appear in Elitea Code Chat, prompts, datasources, and agents must be tagged with `code` in Elitea. This tag makes them discoverable from the IDE extension.
+</Note>
+
+## Features
+
+- Chat with Elitea models using the model configured in Elitea Code settings
+- Call and run Elitea agents directly from your IDE
+- Use datasources for context-grounded responses
+- Stop response generation at any time with the **Stop Generating** button
+- Copy responses to clipboard or export tabular outputs as XLSX, Markdown, or HTML
+
+<Note>
+  Chat history is not persisted. Restarting VS Code or IntelliJ clears the chat history.
+</Note>
+
+<CardGroup cols={2}>
+  <Card title="Elitea Code" icon="code" href="/integrations/extensions/elitea-code">
+    The base IDE extension required for Code Chat.
+  </Card>
+  <Card title="Personal tokens" icon="key" href="/platform/personal-tokens-and-secrets">
+    Create the tokens needed for IDE integration.
+  </Card>
+</CardGroup>

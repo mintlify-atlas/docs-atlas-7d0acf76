@@ -1,0 +1,136 @@
+---
+title: "Indexing"
+description: "Turn data sources into AI-ready semantic indexes in Elitea"
+---
+
+**Indexing** turns your external content — repositories, wikis, issues, files, designs, and test cases — into searchable knowledge that agents, pipelines, and LLMs can use. Instead of manually browsing multiple systems, you create an index once and then search or ask questions using natural language.
+
+<Info>
+Indexing replaces the legacy **Datasources/Datasets** feature available in older Elitea environments. If you have existing datasources, see the migration guide for guidance on re-creating them as indexes.
+</Info>
+
+## What indexing does
+
+- **Centralizes knowledge** from multiple tools into a consistent, searchable store
+- **Improves retrieval quality** for agents and LLMs through chunking and metadata
+- **Keeps results fresh** by letting you re-run or schedule indexing when content changes
+- **Enables natural language search** against code, documentation, issues, designs, and test data
+
+## Supported sources
+
+Indexing is supported across a wide range of toolkit integrations:
+
+| Category | Supported toolkits |
+|----------|--------------------|
+| **Code repositories** | GitHub, GitLab, Bitbucket, ADO Repos |
+| **Wikis** | Confluence, ADO Wiki, SharePoint |
+| **Issues** | Jira, ADO Boards, ADO Plans |
+| **Files** | Artifact, SharePoint |
+| **Designs** | Figma |
+| **Tests** | TestRail, Xray Cloud, Zephyr Enterprise, Zephyr Essential, Zephyr Scale |
+
+## Configuring a toolkit for indexing
+
+Before you can create an index, you need to prepare the toolkit:
+
+<Steps>
+  <Step title="Create or select a credential">
+    Most toolkits require a credential to authenticate with the external system. See [Toolkits & Credentials](/features/toolkits-and-credentials) for instructions.
+  </Step>
+  <Step title="Configure PgVector">
+    Indexed data is stored in a vector database. Select the shared PgVector configuration available in your project, or configure a new one with a display name and connection string.
+  </Step>
+  <Step title="Select an embedding model">
+    Choose an embedding model for text processing and semantic search:
+    - **text-embedding-ada-002** — reliable general-purpose embedding model
+    - **text-embedding-3-small** — improved, performant successor in the 3-series
+    - **text-embedding-3-large** — most capable for English and non-English tasks
+  </Step>
+  <Step title="Enable indexing tools">
+    When creating or editing a toolkit, ensure these tools are enabled in the **TOOLS** section:
+    - **Index data** (required for the Indexes tab to appear)
+    - **Search index**
+    - **Stepback summary index** (recommended for best search quality)
+    - **List collections**, **Remove index** (optional but useful for management)
+  </Step>
+  <Step title="Fill in toolkit-specific fields">
+    Depending on the toolkit type, configure fields such as:
+    - **Repositories**: organization, repository name, branch, path filters
+    - **Confluence/Wikis**: site URL, space key, labels, CQL filters
+    - **Jira/ADO**: project key, issue filters, include attachments
+    - **SharePoint**: site, drive, library path, file type filters
+  </Step>
+</Steps>
+
+## Creating an index
+
+<Steps>
+  <Step title="Open the Indexes tab">
+    Go to **Toolkits**, select your configured toolkit, and click the **Indexes** tab. The tab is disabled if the **Index data** tool is not enabled or if PgVector and embedding model are not configured.
+  </Step>
+  <Step title="Click + Create New Index">
+    Click the **+ Create New Index** button in the Indexes sidebar.
+  </Step>
+  <Step title="Configure the index">
+    Set a short, unique **Index Name** (collection suffix, max 7 characters, e.g., `prod`, `test`, `v1`) and fill in any toolkit-specific parameters such as repository name, branch, or space key.
+  </Step>
+  <Step title="Start indexing">
+    Click the **Index** button to begin. Monitor progress in real time using the visual status indicators.
+  </Step>
+</Steps>
+
+Index status indicators:
+
+- **In progress** — indexing is currently running
+- **Completed** — indexing finished successfully
+- **Error** — indexing encountered an error; check the chat panel for details
+- **Stopped** — indexing was manually cancelled
+
+## Searching an index
+
+Once an index has a **Completed** status, you can search it directly from the **Run** tab of the Indexes panel:
+
+1. Select your completed index from the sidebar
+2. Click the **Run** tab
+3. Choose a search tool:
+   - **Search index** — basic semantic search across indexed content
+   - **Stepback search index** — advanced search that breaks down complex questions for better relevance
+   - **Stepback summary index** — search with automatic summarization of results
+4. Enter your query, configure optional parameters (cut-off threshold, result count, reranking), and click **Run**
+
+Results appear in the chat panel in conversational format.
+
+## Scheduling and reindexing
+
+To keep your index fresh as content changes:
+
+**Manual reindex:** Select a completed index → click the **Configuration** tab → click **Reindex**. This re-runs indexing with the original configuration.
+
+**Automated scheduling:** Toggle the **Schedule** switch on a completed index, then set a cron expression to define the reindexing frequency (e.g., `0 2 * * *` for daily at 2 AM).
+
+<Note>
+Index parameters cannot be changed when reindexing. To change parameters, create a new index with a different collection suffix.
+</Note>
+
+## Using indexes from Chat
+
+You can also trigger indexing and search directly from **Chat** using an agent or toolkit that has indexing tools enabled:
+
+1. Open **Chat** and add an agent or toolkit with the **Index data** tool
+2. Ask the assistant to index your content: *"Index the GitHub repo org/repo on branch main. Use collection suffix 'prod'."*
+3. Once the index exists, search it: *"Search the index for onboarding guidelines."*
+
+## Vector search
+
+All index search is powered by vector (semantic) similarity search. This means you can find relevant content even when the exact keywords are not present — the search understands the meaning of your query and matches it against the semantic content of indexed documents.
+
+The **Stepback search index** and **Stepback summary index** tools improve on basic vector search by breaking down complex queries into simpler sub-questions, improving relevance for multi-part or ambiguous queries.
+
+<CardGroup cols={2}>
+  <Card title="Indexing how-tos" icon="magnifying-glass" href="/how-tos/indexing">
+    Step-by-step guides for indexing specific sources like GitHub, Confluence, and Jira.
+  </Card>
+  <Card title="Toolkits & Credentials" icon="toolbox" href="/features/toolkits-and-credentials">
+    Configure toolkits with PgVector and embedding models to enable indexing.
+  </Card>
+</CardGroup>

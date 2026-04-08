@@ -1,0 +1,210 @@
+---
+title: "Managing Agents & Pipelines"
+description: "Version, export, fork, and manage your agents and pipelines"
+---
+
+Elitea provides a full set of lifecycle management tools for agents and pipelines: run history, versioning, import/export, and forking between projects.
+
+<CardGroup cols={2}>
+  <Card title="Agents" icon="robot" href="/features/agents">
+    Build and configure AI agents
+  </Card>
+  <Card title="Pipelines" icon="diagram-project" href="/features/pipelines">
+    Design multi-step automated workflows
+  </Card>
+</CardGroup>
+
+## Viewing run history
+
+The **Run History** panel provides a complete audit trail of every execution of an agent or pipeline — including date, version, duration, and the full conversation.
+
+### Accessing run history
+
+<Steps>
+  <Step title="Open the agent or pipeline">
+    Navigate to **Agents** (or **Pipelines**) in the left sidebar and click on the entity you want to review.
+  </Step>
+  <Step title="Click the clock icon">
+    In the embedded chat panel on the right side of the page, click the **clock icon** (🕐) in the top bar. The tooltip reads "View run history."
+  </Step>
+  <Step title="Browse runs">
+    The **Run History** panel replaces the current view. The left panel lists all runs (date, version, duration). Click any row to view its full conversation in the right panel.
+  </Step>
+  <Step title="Close when done">
+    Click **✕ (Close)** in the top-left to return to the agent or pipeline page.
+  </Step>
+</Steps>
+
+<Tip>
+  Click column headers (**Date**, **Version**, **Duration**) to sort the run list. Scroll to the bottom to load more runs via infinite scroll.
+</Tip>
+
+### Run actions
+
+Hover over any run row and click the **⋮** menu to access:
+
+| Action | Description |
+|--------|-------------|
+| **Share link** | Copies a direct URL to this run to the clipboard |
+| **Delete** | Permanently removes the run record (requires confirmation) |
+| **Restore conversation** | Pre-populates the embedded test chat with this run's message history |
+
+<Warning>
+  **Restore conversation** restores chat history only. The agent or pipeline's current configuration, instructions, model settings, and tools are not reverted to the state at the time of the run.
+</Warning>
+
+## Entity versioning
+
+Versioning lets you create named snapshots of an agent or pipeline configuration, designate a stable default version for production, and roll back when needed.
+
+<Note>
+  Version names must be unique within the entity, use only alphanumeric characters, hyphens (`-`), or underscores (`_`), and be 20 characters or fewer. The name `base` is reserved.
+</Note>
+
+### Creating a new version
+
+<Steps>
+  <Step title="Configure the entity">
+    Open the agent or pipeline and make your desired changes.
+  </Step>
+  <Step title="Click Save As Version">
+    Click the **Save As Version** button in the top toolbar.
+  </Step>
+  <Step title="Name the version">
+    Enter a descriptive name (e.g., `prod-v1`, `beta-test`). Use alphanumeric characters, hyphens, or underscores only.
+  </Step>
+  <Step title="Confirm">
+    Click **Save**. The new version becomes active and the URL updates to reflect the new version ID.
+  </Step>
+</Steps>
+
+### Switching between versions
+
+Use the **version dropdown** in the top toolbar to navigate between all available versions. Versions are sorted as:
+
+1. **Default version** (pinned at the top)
+2. **Published versions** (newest first)
+3. **Draft versions** (newest first)
+4. **Base** (always at the bottom)
+
+### Setting a default version
+
+The default version is automatically used when the agent is added to conversations, nested agents, pipelines, or MCP toolkits.
+
+**Option 1 — Version dropdown:**
+
+1. Click the version dropdown.
+2. Click the **pin icon** (📌) next to the version you want to set as default.
+3. Review the confirmation dialog and click **Set as a default**.
+
+**Option 2 — Three-dot menu:**
+
+1. Navigate to the version you want to designate as default.
+2. Click the **three-dot menu** (⋮) in the toolbar.
+3. Select **Set as default** and confirm.
+
+<Info>
+  Only **Draft** versions can be set as the default. Published versions cannot be set as default. The base version cannot be deleted, and the default version cannot be deleted until another version is set as default.
+</Info>
+
+### Sharing a version
+
+There are two ways to share a specific version with others:
+
+**Copy link** — generates a direct URL to the currently selected version:
+
+1. Select the version from the dropdown.
+2. Click the **three-dot menu** (⋮) → **🔗 Share**.
+3. A toast confirms the link was copied. Share the URL with colleagues who have project access.
+
+**Export version** — downloads the version as a file for cross-project sharing:
+
+1. Select the version from the dropdown.
+2. Click the **three-dot menu** (⋮) → **Export**.
+3. The browser downloads a `.md` file (or a `.zip` for agents with nested dependencies).
+4. Share the file and the recipient can import it into another project.
+
+<Note>
+  Authentication credentials are **not** included in exported files. Recipients must reconfigure toolkit credentials after importing.
+</Note>
+
+## Import and export
+
+Import and export lets you back up, migrate, and share agents and pipelines as Markdown (`.md`) or ZIP files across different Elitea environments.
+
+### Exporting an agent or pipeline
+
+<Steps>
+  <Step title="Open the entity">
+    Navigate to **Agents** or **Pipelines** and open the entity you want to export.
+  </Step>
+  <Step title="Initiate export">
+    Click the **three-dot menu (⋮)** in the toolbar and select **Export**.
+  </Step>
+  <Step title="Receive the file">
+    The file downloads automatically. Agents or pipelines with nested dependencies export as a **ZIP** file; standalone entities export as a single **`.md`** file.
+  </Step>
+</Steps>
+
+### Importing an agent
+
+<Steps>
+  <Step title="Open the Import wizard">
+    Navigate to **Agents**, click the **Import** button in the toolbar, and select your `.md` or `.zip` file.
+  </Step>
+  <Step title="Select destination project">
+    In the **Import Wizard**, use the **Project** dropdown to choose where to import the entity.
+  </Step>
+  <Step title="Review configuration">
+    Click **Show details** on each entity card to review its description, instructions, toolkits, and settings. The system automatically remaps LLM and embedding models to the destination project's defaults.
+  </Step>
+  <Step title="Complete the import">
+    Click **Import**. The wizard transitions to an **Import Complete** screen listing all imported entities. Toolkits requiring credential configuration are highlighted in an "Action required" section.
+  </Step>
+</Steps>
+
+<Warning>
+  After importing, you must manually reconfigure authentication credentials for all toolkits. Credentials are never included in exports for security reasons.
+</Warning>
+
+The same steps apply when importing pipelines — navigate to **Pipelines** and use the **Import** button there.
+
+## Forking agents and pipelines
+
+Forking copies an agent or pipeline to another project within the same Elitea environment — no file downloads required.
+
+<Note>
+  Forking copies only the **currently selected version**. To fork a specific version, navigate to it in the version dropdown before opening the Fork Wizard.
+</Note>
+
+### Forking an agent
+
+<Steps>
+  <Step title="Open the agent and select a version">
+    Navigate to **Agents**, open the agent, and select the version you want to fork using the version selector.
+  </Step>
+  <Step title="Open the Fork Wizard">
+    Click the **three-dot menu (⋮)** in the toolbar and select **Fork**.
+  </Step>
+  <Step title="Select a target project">
+    In the **Fork parameters** modal, click the **Project** dropdown and choose a destination project. You must have fork permission in the target project.
+  </Step>
+  <Step title="Review configuration">
+    Click **Show details** on the main entity card and any nested entity cards to review their configurations before proceeding.
+  </Step>
+  <Step title="Complete the fork">
+    Click **Fork**. When the operation succeeds, the modal shows a **Fork Complete** screen. Click **Got it** to navigate directly to the forked agent in the target project.
+  </Step>
+</Steps>
+
+The same steps apply for forking pipelines — navigate to **Pipelines** and use the **Fork** option from the three-dot menu.
+
+<Info>
+  When forking an agent that uses other agents as toolkits, Elitea automatically identifies and includes all nested dependencies in the fork. All nested agents are copied to the same target project and connections between them are preserved.
+</Info>
+
+<Tip>
+  Use **forking** to transfer entities between projects in the same environment. Use **export/import** when transferring between different Elitea environments, creating backups as downloadable files, or duplicating within the same project.
+</Tip>
+
+After forking, you must reconfigure toolkit credentials in the forked entity — credentials are intentionally excluded from fork operations for security reasons.

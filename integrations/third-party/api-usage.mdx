@@ -1,0 +1,128 @@
+---
+title: "API integration guide"
+description: "Use the Elitea REST API to invoke agents, manage conversations, and integrate with external systems."
+---
+
+Elitea exposes a REST API for integrating with agents from external applications, automating workflows, and building custom integrations. All API requests require a Personal Access Token (PAT).
+
+## Authentication
+
+All requests require a Bearer token in the `Authorization` header:
+
+```bash
+curl -X GET "https://next.elitea.ai/api/v1/..." \
+  -H "Authorization: Bearer YOUR_PAT_TOKEN" \
+  -H "Content-Type: application/json"
+```
+
+**Getting a PAT:** Go to **Settings → Personal Tokens**, click **+**, enter a name and expiration date, and click **Generate**. Copy the token immediately.
+
+## Base URLs
+
+| Environment | Base URL |
+|-------------|----------|
+| Production | `https://next.elitea.ai/api/v1/` |
+| Development | `https://dev.elitea.ai/api/v1/` |
+
+## Required identifiers
+
+Before making API calls, gather these from your Elitea project:
+
+| Identifier | Where to find it |
+|------------|-----------------|
+| **Project ID** | Settings → AI Configuration → Project ID |
+| **Agent ID** | Agent details panel or URL |
+| **Agent Version ID** | Agent version selector dropdown |
+
+## Integration patterns
+
+Elitea supports two primary API patterns:
+
+<Tabs>
+  <Tab title="Conversation-based">
+    Use this for multi-turn interactions where you need to maintain context across multiple messages.
+
+    ### 1. Create a conversation
+
+    ```bash
+    POST {{BASE_URL}}chat/conversations/prompt_lib/{{PROJECT_ID}}
+
+    {
+      "name": "My Integration Conversation",
+      "description": "Automated workflow"
+    }
+    ```
+
+    Response includes a `conversation_id` to use in subsequent requests.
+
+    ### 2. Add agent as participant
+
+    ```bash
+    POST {{BASE_URL}}chat/participants/prompt_lib/{{PROJECT_ID}}/{{CONVERSATION_ID}}
+
+    {
+      "type": "agent",
+      "id": "{{AGENT_ID}}",
+      "version": "{{AGENT_VERSION_ID}}"
+    }
+    ```
+
+    ### 3. Send a message
+
+    ```bash
+    POST {{BASE_URL}}chat/messages/prompt_lib/{{PROJECT_ID}}/{{CONVERSATION_UUID}}
+
+    {
+      "content": "Analyze this data and provide a summary.",
+      "role": "user"
+    }
+    ```
+
+    The response contains the agent's reply in the `content` field.
+  </Tab>
+  <Tab title="Direct prediction">
+    Use this for single-shot requests where you don't need to maintain conversation state.
+
+    ```bash
+    POST {{BASE_URL}}prompt_lib/predict/prompt_lib/{{PROJECT_ID}}/{{AGENT_ID}}/{{AGENT_VERSION_ID}}
+
+    {
+      "user_input": "Summarize the following text: ...",
+      "variables": {}
+    }
+    ```
+
+    Response contains the agent's output directly — no conversation management needed.
+  </Tab>
+</Tabs>
+
+## Example: Full conversation flow
+
+```bash curl example
+# Step 1: Create conversation
+CONV=$(curl -s -X POST "https://next.elitea.ai/api/v1/chat/conversations/prompt_lib/YOUR_PROJECT_ID" \
+  -H "Authorization: Bearer YOUR_PAT" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "API Test"}')
+
+CONV_ID=$(echo $CONV | jq -r '.id')
+
+# Step 2: Send message and get response
+curl -X POST "https://next.elitea.ai/api/v1/chat/messages/prompt_lib/YOUR_PROJECT_ID/$CONV_ID" \
+  -H "Authorization: Bearer YOUR_PAT" \
+  -H "Content-Type: application/json" \
+  -d '{"content": "Hello, what can you help me with?", "role": "user"}'
+```
+
+<Note>
+  For production integrations, store your PAT and Project ID as environment variables or in a secret manager — never hardcode them in your code.
+</Note>
+
+<CardGroup cols={2}>
+  <Card title="Personal tokens" icon="key" href="/platform/personal-tokens-and-secrets">
+    Create and manage API tokens.
+  </Card>
+  <Card title="Power Automate integration" icon="bolt" href="/integrations/third-party/power-automate">
+    Integrate Elitea with Microsoft Power Automate.
+  </Card>
+</CardGroup>

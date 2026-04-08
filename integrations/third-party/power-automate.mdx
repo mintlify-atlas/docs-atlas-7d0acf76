@@ -1,0 +1,92 @@
+---
+title: "Power Automate integration"
+description: "Integrate Microsoft Power Automate with Elitea agents for bidirectional Microsoft 365 automation."
+---
+
+Integrating Power Automate with Elitea enables bidirectional automation between Microsoft 365 services and Elitea AI agents.
+
+**Inbound triggers (Microsoft 365 → Elitea):**
+- Process incoming Teams messages with an Elitea agent
+- Route emails to agents for intelligent triage
+- Scheduled batch processing of data
+
+**Outbound actions (Elitea → Microsoft 365):**
+- Send replies to Teams channels
+- Compose and send Outlook emails
+- Update SharePoint lists from agent outputs
+
+## Prerequisites
+
+- Microsoft Power Automate access (Premium license recommended for HTTP triggers)
+- An Elitea agent configured and ready
+- Elitea Personal Access Token (PAT)
+- Your **Project ID**, **Agent ID**, and **Agent Version ID** from Elitea
+
+## Pattern 1: Power Automate triggering Elitea
+
+This pattern uses Power Automate to call the Elitea API when a Microsoft 365 event occurs (e.g., a Teams message arrives).
+
+### Core API endpoints
+
+| Purpose | Method | Endpoint |
+|---------|--------|----------|
+| Create conversation | POST | `/chat/conversations/prompt_lib/{{PROJECT_ID}}` |
+| Add agent participant | POST | `/chat/participants/prompt_lib/{{PROJECT_ID}}/{{CONV_ID}}` |
+| Send message | POST | `/chat/messages/prompt_lib/{{PROJECT_ID}}/{{CONV_UUID}}` |
+| Get conversation details | GET | `/chat/conversation/prompt_lib/{{PROJECT_ID}}/{{CONV_ID}}` |
+
+### Flow structure
+
+<Steps>
+  <Step title="Configure the trigger">
+    In Power Automate, create a new flow with your trigger — e.g., **When a new message is posted in a Teams channel** or **When a new email arrives**.
+  </Step>
+  <Step title="Create an Elitea conversation">
+    Add an **HTTP** action to call the Elitea API. Create a conversation with the trigger content as the name.
+
+    ```json
+    POST https://next.elitea.ai/api/v1/chat/conversations/prompt_lib/YOUR_PROJECT_ID
+    Authorization: Bearer YOUR_PAT
+    Content-Type: application/json
+
+    { "name": "Teams message from @{triggerBody()?['from']?['displayName']}" }
+    ```
+  </Step>
+  <Step title="Add your agent as participant">
+    Use another HTTP action to add your agent to the conversation using the `conversation_id` from the previous step's response.
+  </Step>
+  <Step title="Send the message">
+    Send the Teams message or email content to the conversation as a user message.
+  </Step>
+  <Step title="Retrieve and use the response">
+    Parse the API response to extract the agent's reply, then use it in a subsequent Power Automate action (e.g., post back to Teams, send an email reply).
+  </Step>
+</Steps>
+
+## Pattern 2: Elitea triggering Power Automate
+
+Use the **OpenAPI toolkit** in Elitea to configure your agent to call a Power Automate HTTP trigger endpoint. This lets agents send messages to Teams, create calendar events, or trigger any Power Automate flow.
+
+<Steps>
+  <Step title="Create an HTTP trigger flow in Power Automate">
+    Create a flow with the **When an HTTP request is received** trigger. Note the generated HTTP POST URL.
+  </Step>
+  <Step title="Create an OpenAPI spec for the trigger">
+    Write an OpenAPI specification that describes the Power Automate HTTP endpoint.
+  </Step>
+  <Step title="Configure an OpenAPI toolkit in Elitea">
+    Go to **Toolkits → + Create**, select **OpenAPI**, and upload your spec. Attach the appropriate credential if authentication is required.
+  </Step>
+  <Step title="Add the toolkit to your agent">
+    Add the OpenAPI toolkit to your agent's toolkit list. The agent can now invoke Power Automate flows as part of its responses.
+  </Step>
+</Steps>
+
+<CardGroup cols={2}>
+  <Card title="API integration guide" icon="code" href="/integrations/third-party/api-usage">
+    Full Elitea REST API reference.
+  </Card>
+  <Card title="OpenAPI toolkit" icon="plug" href="/integrations/toolkits/development-tools">
+    Connect Elitea to any OpenAPI service.
+  </Card>
+</CardGroup>

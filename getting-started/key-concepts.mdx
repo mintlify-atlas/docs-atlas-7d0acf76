@@ -1,0 +1,173 @@
+---
+title: "Key concepts"
+description: "Understanding the core building blocks of Elitea"
+---
+
+Before you build with Elitea, it helps to understand the six core concepts the platform is built around. Each one plays a specific role in how you interact with AI and automate work.
+
+<AccordionGroup>
+  <Accordion title="Agent" icon="robot">
+    An agent is a virtual assistant that automates tasks and streamlines workflows. Unlike a simple chatbot, an agent can make decisions, adapt to changing conditions, and take actions across multiple systems to achieve a goal — with minimal supervision.
+
+    **Agents in Elitea** are customizable virtual assistants you create to handle specific tasks or workflows. Each agent combines:
+
+    - **Instructions** — the directives that define how the agent thinks and behaves
+    - **An LLM model** — the AI model powering its reasoning
+    - **Toolkits** — integrations with external services (e.g., Jira, GitHub, Slack)
+
+    What makes Elitea agents powerful:
+
+    - **Customizable** — define instructions, scope, and complexity for each agent
+    - **Integrated** — connect with external toolkits and services seamlessly
+    - **Scalable** — handle tasks across different domains and complexity levels
+    - **Goal-oriented** — work toward specific objectives rather than open-ended conversations
+
+    **Example:** A sprint monitoring agent connects to Jira and Slack. Every morning it retrieves the current sprint status, identifies blockers, and posts a structured summary to a team channel — saving a project manager 30 minutes a day.
+
+    Agents are perfect for automating repetitive tasks, processing information from multiple sources, and reducing manual effort across your workflows.
+  </Accordion>
+
+  <Accordion title="Pipeline" icon="diagram-project">
+    A pipeline is an automated workflow that connects multiple agents and processes in sequence to accomplish complex, multi-step tasks. Think of it as an assembly line: each stage performs a specific function, and the output of one stage becomes the input for the next.
+
+    **Pipelines in Elitea** let you orchestrate complex business processes by chaining together agents, toolkits, conditions, and loops — each with their own specialized capabilities.
+
+    Key characteristics:
+
+    - **Sequential processing** — execute tasks in a defined order
+    - **Multi-agent coordination** — coordinate multiple agents and toolkits in one workflow
+    - **Data flow management** — automatically pass data and context between stages
+    - **Configurable logic** — add conditions, branches, loops, and error handling
+    - **Visual design** — build workflows with the drag-and-drop Flow Designer, or define them in YAML
+
+    **Example:** A documentation-to-testing pipeline reads a Confluence page for requirement changes, creates Jira user stories, then generates TestRail test cases linked to those stories. What used to take 2 days now runs in 45 minutes.
+
+    Pipelines are ideal for complex business processes, multi-step automations, data processing workflows, and any scenario requiring coordinated execution across multiple specialized agents.
+  </Accordion>
+
+  <Accordion title="Toolkit" icon="toolbox">
+    A toolkit is a collection of specialized tools and capabilities that extend what agents and pipelines can do. Think of toolkits as skill sets that agents use to interact with specific systems, services, or types of tasks.
+
+    **Toolkits in Elitea** are pre-built collections of functions and integrations that give agents the ability to work with external services. Each toolkit contains the authentication setup, API connections, and individual tools needed to perform actions within that domain.
+
+    Key characteristics:
+
+    - **Specialized** — each toolkit focuses on a specific service (e.g., Jira, GitHub, Slack)
+    - **Reusable** — multiple agents can use the same toolkit for different purposes
+    - **Extensible** — combine toolkits to create complex workflows across systems
+    - **Secure** — built-in authentication and credential management
+
+    **Popular toolkit examples:**
+
+    | Toolkit | What it enables |
+    |---|---|
+    | Jira | Manage issues, sprints, and project workflows |
+    | GitHub | Manage repositories, pull requests, and code |
+    | Confluence | Search and update documentation and knowledge bases |
+    | TestRail | Automate test case management and tracking |
+    | Artifact | Store and retrieve temporary files in conversations |
+
+    Many more toolkits are available to support additional services and workflows.
+  </Accordion>
+
+  <Accordion title="Credential" icon="key">
+    A credential is a secure storage mechanism that holds the authentication information needed to connect agents to external services. Think of credentials as digital keys that allow your agents to safely access and interact with third-party platforms on your behalf.
+
+    **Credentials in Elitea** store the tokens, API keys, usernames, passwords, or other authentication data required to establish connections with specific platforms.
+
+    Key characteristics:
+
+    - **Secure** — all sensitive data is encrypted and stored centrally
+    - **Reusable** — multiple agents and toolkits can reference the same credential
+    - **Flexible** — supports API keys, OAuth tokens, Basic auth, Bearer tokens, and more
+    - **Centralized** — manage all your service connections from one place
+
+    **Credential types include:**
+
+    - **API key credentials** — for services like GitHub, Jira, or Slack
+    - **OAuth credentials** — for services requiring authorization flows
+    - **Basic auth credentials** — for username and password combinations
+    - **Token-based credentials** — for Bearer tokens and similar authentication
+
+    <Tip>
+      Use **Secrets** (under Settings) to store raw token values securely in the vault, then reference those secrets in your credentials. This way, rotating a token only requires updating the secret — all credentials that reference it update automatically.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="Conversation" icon="comments">
+    A conversation is an interactive session where you communicate with agents, toolkits, LLM models, and teammates to accomplish tasks, solve problems, or get information. Think of conversations as collaborative workspaces where multiple participants work together and build on shared context.
+
+    **Conversations in Elitea** provide a dynamic environment for interacting with AI components and people. Each conversation:
+
+    - **Maintains context** — remembers previous messages and shared understanding throughout the session
+    - **Supports multiple participants** — agents, pipelines, toolkits, LLM models, and human teammates can all join
+    - **Handles rich content** — supports text, files, images, and other media types
+    - **Enables collaboration** — share conversations with team members and work together in real time
+
+    **Conversation types you can run:**
+
+    - **Task-oriented** — work with agents and toolkits to complete specific tasks like code reviews or report generation
+    - **Problem-solving** — collaborate with agents and teammates to troubleshoot issues
+    - **Planning** — use agents to help plan projects, workflows, or strategies
+    - **Team collaboration** — involve teammates while leveraging agents and toolkits for enhanced productivity
+
+    Add participants to a conversation using **#** in the chat input to search for agents, pipelines, or toolkits, or using the **+** buttons in the Participants panel.
+  </Accordion>
+
+  <Accordion title="Artifact" icon="file-lines">
+    An artifact is a temporary file storage unit within Elitea that allows sharing and storing text-based files between agents and workflows. Artifacts are organized into **buckets** — named containers that hold related files for a project or workflow.
+
+    **Artifacts in Elitea** provide project-specific storage accessible to all project members. They are primarily used with the Artifact Toolkit within agents.
+
+    What makes artifacts valuable:
+
+    - **Integrated storage** — works seamlessly with the Artifact Toolkit inside agents
+    - **Project-scoped** — organized by project with controlled access
+    - **Flexible management** — create buckets, upload and download files, manage retention policies
+    - **Temporary context** — provide data storage and context during active workflows
+    - **Direct access** — manage artifact storage through a dedicated interface
+
+    **Artifact types by use case:**
+
+    - **Document artifacts** — reports, summaries, documentation, and formatted content
+    - **Data artifacts** — processed datasets, analysis results, and extracted information
+    - **Code artifacts** — generated scripts, configurations, and automated code outputs
+    - **Communication artifacts** — email templates, notifications, and messaging content
+
+    Artifacts are ideal for storing workflow outputs, sharing context between agents, and organizing project-related data when you need it to persist across multiple agent runs.
+  </Accordion>
+</AccordionGroup>
+
+## How they work together
+
+A typical Elitea workflow combines all of these concepts:
+
+1. You store API credentials securely as a **credential**.
+2. You connect a **toolkit** (e.g., Jira) using that credential.
+3. You create an **agent** with instructions and attach the toolkit.
+4. You start a **conversation** and add the agent as a participant.
+5. The agent runs a task and stores its output in an **artifact** bucket.
+6. You chain multiple agents together using a **pipeline** to automate the full process end-to-end.
+
+## Explore the features
+
+<CardGroup cols={3}>
+  <Card title="Agents" icon="robot" href="/features/agents">
+    Create and configure agents with custom instructions and toolkits.
+  </Card>
+  <Card title="Pipelines" icon="diagram-project" href="/features/pipelines">
+    Build automated multi-step workflows with the Flow Designer.
+  </Card>
+  <Card title="Toolkits and credentials" icon="toolbox" href="/features/toolkits-and-credentials">
+    Connect to external services and manage authentication.
+  </Card>
+  <Card title="Chat" icon="comments" href="/features/chat">
+    Use conversations, participants, and Canvas to interact with AI.
+  </Card>
+  <Card title="Artifacts" icon="file-lines" href="/features/artifacts">
+    Manage temporary file storage for agents and workflows.
+  </Card>
+  <Card title="Indexing" icon="magnifying-glass" href="/features/indexing">
+    Build searchable knowledge indexes for grounded AI responses.
+  </Card>
+</CardGroup>

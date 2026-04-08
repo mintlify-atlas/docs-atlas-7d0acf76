@@ -1,0 +1,69 @@
+---
+title: "Toolkits overview"
+description: "Browse Elitea's 30+ pre-built toolkit integrations for development, project management, testing, and productivity."
+---
+
+Toolkits connect Elitea agents and pipelines to external services. Each toolkit provides a set of tools (actions) that agents can invoke — such as creating a Jira issue, reading a GitHub file, or posting a Slack message.
+
+## How toolkits work
+
+1. **Create a Credential** with the authentication details for the external service (API token, username/password, OAuth).
+2. **Create a Toolkit** of the appropriate type and attach the credential.
+3. **Add the Toolkit** to an agent, pipeline, or conversation to make its tools available.
+
+## Available toolkits
+
+<CardGroup cols={2}>
+  <Card title="Development tools" icon="code" href="/integrations/toolkits/development-tools">
+    GitHub, GitLab, Bitbucket, ADO Repos, OpenAPI, Custom, Postman
+  </Card>
+  <Card title="Project management" icon="list-check" href="/integrations/toolkits/project-management">
+    Jira, Confluence, SharePoint, ADO Wiki/Boards/Plans, Rally, ServiceNow, SalesForce
+  </Card>
+  <Card title="Testing tools" icon="flask" href="/integrations/toolkits/testing-tools">
+    TestRail, Xray Cloud, Zephyr Scale, Zephyr Enterprise, TestIO, qTest, ReportPortal, Sonar
+  </Card>
+  <Card title="Productivity tools" icon="briefcase" href="/integrations/toolkits/productivity-tools">
+    Slack, PowerPoint, Figma, Google Places, Memory, SQL, Syngen, Artifact
+  </Card>
+</CardGroup>
+
+## Full toolkit list
+
+| Toolkit | Category | Key capabilities |
+|---------|----------|-----------------|
+| **GitHub** | Development | Repos, issues, PRs, file reading, indexing |
+| **GitLab** | Development | Repos, MRs, issues, CI/CD |
+| **GitLab Org** | Development | Organization-level GitLab management |
+| **Bitbucket** | Development | Repos, PRs, issues |
+| **ADO Repos** | Development | Azure DevOps repositories and PRs |
+| **OpenAPI** | Development | Connect to any OpenAPI-compliant service |
+| **Custom** | Development | Build a custom toolkit with arbitrary HTTP calls |
+| **Postman** | Development | Run Postman collections |
+| **Jira** | Project management | Issues, sprints, projects, indexing |
+| **Confluence** | Project management | Pages, spaces, search, indexing |
+| **SharePoint** | Project management | Files, lists, pages, indexing |
+| **ADO Wiki/Boards/Plans** | Project management | Azure DevOps work items, wikis, test plans |
+| **Rally** | Project management | Agile artifacts and stories |
+| **ServiceNow** | Project management | Incidents, change requests |
+| **SalesForce** | Project management | CRM records and opportunities |
+| **TestRail** | Testing | Test cases, runs, results, indexing |
+| **Xray Cloud** | Testing | Jira-native test management, indexing |
+| **Zephyr Scale** | Testing | Jira-integrated test management, indexing |
+| **Zephyr Enterprise** | Testing | Standalone Zephyr test management, indexing |
+| **TestIO** | Testing | Crowd-testing results |
+| **qTest** | Testing | Test case management |
+| **ReportPortal** | Testing | Test automation reporting |
+| **Sonar** | Testing | Code quality and security analysis |
+| **Slack** | Productivity | Messages, channels, notifications |
+| **PowerPoint** | Productivity | Create and modify presentations |
+| **Figma** | Productivity | Design files and components, indexing |
+| **Google Places** | Productivity | Location data and place details |
+| **Memory** | Productivity | Persistent key-value storage for agents |
+| **SQL** | Productivity | Query SQL databases |
+| **Syngen** | Productivity | Synthetic data generation |
+| **Artifact** | Productivity | File storage buckets for agents and pipelines |
+
+<Tip>
+  Toolkits that show "indexing" support can be used to create semantic indexes in the **Indexes** tab, enabling agents to search and retrieve content with natural language queries.
+</Tip>

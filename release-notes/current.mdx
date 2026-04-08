@@ -1,0 +1,80 @@
+---
+title: "Release Notes 2.0.1"
+description: "What's new in Elitea version 2.0.1 — released March 26, 2026."
+---
+
+**Version:** 2.0.1 | **Released:** March 26, 2026 | **Environment:** [next.elitea.ai](https://next.elitea.ai)
+
+## New features
+
+### Image generation (Text-to-Image)
+
+Generate images directly from text prompts in Chat and agents using the **Image Generator** internal tool. Works with any model that supports image generation.
+
+- Enable **Image creation** from the **Internal Tools** configuration in a conversation or in agent settings
+- Generated images appear as thumbnails inline in the conversation
+- Click to view full-size; download for use outside Elitea
+- Generated images are saved to the `attachments` Artifacts bucket
+
+### Sensitive action authorization guardrail
+
+Elitea can now pause sensitive tool actions and require explicit human approval before execution — a human-in-the-loop guardrail for high-impact operations.
+
+- When an agent attempts a protected action, an authorization dialog appears instead of executing immediately
+- Review the action name and parameters before approving
+- Sensitive parameter values (tokens, passwords, API keys) are automatically masked in the review dialog
+- Approve or block the action explicitly; applies across Chat, Agents, and Pipelines
+
+### Pipelines: Human-in-the-Loop (HITL) node
+
+A dedicated **HITL Node** adds visible approval checkpoints directly in the pipeline flow canvas.
+
+- Insert a HITL node wherever a workflow should pause for human review
+- Route execution based on **Approve**, **Edit**, or **Reject** decisions
+- Pipeline execution can pause and resume after the user decision, preserving workflow state
+
+### Simplified attachment storage
+
+Chat attachments now use predictable, conversation-based file paths (`/attachment/{conversation_id}/{filename}`) instead of opaque IDs — making files easier to find, read, and manage.
+
+### SharePoint toolkit enhancements
+
+- Authenticate via browser-based OAuth (session-only tokens)
+- Index by specific folder/library path using targeted folder-based collections
+- Exclude unwanted files from indexing with a content blacklist
+- Read OneNote files stored in SharePoint
+- Retrieve files via personal SharePoint URLs
+
+### Artifacts: DOCX file support
+
+Open, edit, and save `.docx` files directly in Elitea's Canvas editor. Changes are written back in DOCX format compatible with Microsoft Word.
+
+### MCPs: OAuth for preconfigured remote MCPs
+
+Preconfigured remote MCP servers can now require OAuth authentication. Configure Client ID, Client Secret, and Scopes for protected enterprise MCP endpoints.
+
+### Chat: Configurable step limit
+
+Set the **Step Limit** directly from the **Model Settings** modal in a conversation — control how many tool-execution iterations are allowed without creating a separate agent.
+
+## Changed features
+
+### Analytics replaces Monitoring
+
+A new **Analytics** dashboard in **Settings** replaces the previous Monitoring experience with:
+- Overview KPIs: AI-active users, LLM calls, tool runs, chat messages, agent runs
+- Drill-down views for users, agents, and tools
+- Health trends (error rates, activity trends)
+
+### Improved forking for specific versions
+
+Forking an agent or pipeline now creates a fork of the currently selected version, not just the base version.
+
+<CardGroup cols={2}>
+  <Card title="Release notes archive" icon="clock-rotate-left" href="/release-notes/archive">
+    View previous release notes.
+  </Card>
+  <Card title="Migration guide" icon="arrow-up-right-dots" href="/release-notes/migration-guide">
+    Upgrade and migration instructions.
+  </Card>
+</CardGroup>

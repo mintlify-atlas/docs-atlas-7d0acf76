@@ -1,0 +1,64 @@
+---
+title: "Server SSE"
+description: "Expose Elitea tools via Server-Sent Events for streaming MCP connections."
+---
+
+The **Server SSE** (Server-Sent Events) mode allows Elitea to act as an MCP server that streams responses over HTTP using the SSE transport. This is useful for MCP clients that support streaming rather than batch responses.
+
+## When to use Server SSE
+
+Use Server SSE when:
+- Your MCP client supports SSE transport (streaming)
+- You need real-time streaming of tool responses
+- You prefer HTTP-based communication over STDIO processes
+
+## Configuring Server SSE in Elitea
+
+<Steps>
+  <Step title="Navigate to MCPs">
+    Click **MCPs** in the left sidebar, then click **+ Create**.
+  </Step>
+  <Step title="Select Server SSE type">
+    Choose **Server SSE** from the MCP type options.
+  </Step>
+  <Step title="Configure the endpoint">
+    Elitea will provide an SSE endpoint URL for your MCP server. Copy this URL to configure your MCP client.
+  </Step>
+  <Step title="Select agents to expose">
+    Choose which Elitea agents to expose as tools through this MCP server. Each selected agent becomes a callable tool.
+  </Step>
+  <Step title="Save and copy the endpoint">
+    Save the configuration. The SSE endpoint URL is shown in the MCP details — use this URL in your MCP client configuration.
+  </Step>
+</Steps>
+
+## Configuring your MCP client
+
+Add the Elitea SSE endpoint to your MCP client configuration. For example, in a `mcp-config.json`:
+
+```json mcp-config.json
+{
+  "servers": {
+    "elitea": {
+      "transport": "sse",
+      "url": "https://next.elitea.ai/mcp/sse/YOUR_ENDPOINT_ID",
+      "headers": {
+        "Authorization": "Bearer YOUR_PAT_TOKEN"
+      }
+    }
+  }
+}
+```
+
+<Note>
+  Replace `YOUR_ENDPOINT_ID` and `YOUR_PAT_TOKEN` with your actual values. Your PAT is available in **Settings → Personal Tokens**.
+</Note>
+
+<CardGroup cols={2}>
+  <Card title="Remote MCP" icon="cloud" href="/integrations/mcp/remote-mcp">
+    Connect to a hosted remote MCP server.
+  </Card>
+  <Card title="Server STDIO" icon="server" href="/integrations/mcp/server-stdio">
+    Expose Elitea agents via STDIO for VS Code.
+  </Card>
+</CardGroup>

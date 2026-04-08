@@ -1,0 +1,126 @@
+---
+title: "Quick start"
+description: "Get up and running with Elitea in minutes"
+---
+
+This guide walks you through the essential steps to start using Elitea: accessing the platform, sending your first message, connecting a toolkit, and creating an agent.
+
+<Info>
+  Before you begin, make sure you have an EPAM account. No separate Elitea registration is required.
+</Info>
+
+<Steps>
+  <Step title="Access Elitea">
+    Open your browser and navigate to [https://next.elitea.ai](https://next.elitea.ai).
+
+    Sign in with your EPAM account credentials. After login, you are redirected to the **Chat** interface automatically.
+
+    The Chat interface has three main areas:
+    - **Left sidebar** — your conversations list and navigation
+    - **Center area** — message history and input box
+    - **Right sidebar** — the Participants panel (agents, toolkits, pipelines)
+
+    <Note>
+      First-time users: your private project may take up to 5 minutes to initialize after your first login. If you only see a Public project in the Project Selector, wait a moment and refresh.
+    </Note>
+  </Step>
+
+  <Step title="Initialize your private project">
+    After login, use the **Project Selector** at the top of the left sidebar to check your available projects.
+
+    Once the **Private** project appears, select it. This is your personal sandbox for creating and experimenting with agents, pipelines, and toolkits.
+
+    <Tip>
+      Your Private project is only visible to you. Use Team projects to collaborate with colleagues.
+    </Tip>
+  </Step>
+
+  <Step title="Send your first message">
+    In the **Chat** interface:
+
+    1. Click **+ Create** (or click the chat input box at the bottom of the center area to start a new conversation).
+    2. Select an LLM model using the model dropdown at the bottom of the chat interface.
+    3. Type a message such as `What model are you and what are your capabilities?`
+    4. Press **Enter** or click the **Send** button.
+
+    You should see a response from the AI model almost immediately.
+
+    <Tip>
+      Try different models for different tasks. Some models excel at code generation, others at writing or reasoning. Use the model dropdown to switch at any time during a conversation.
+    </Tip>
+  </Step>
+
+  <Step title="Connect a toolkit">
+    Toolkits connect Elitea to external services like Jira, GitHub, and Confluence, giving the AI access to real data.
+
+    This example connects a Jira toolkit.
+
+    <Warning>
+      You will need your Jira instance URL and either a Personal Access Token (Bearer auth) or a username and API key (Basic auth) before proceeding.
+    </Warning>
+
+    1. In the **Participants** panel on the right, find the **Toolkits** section.
+    2. Click the **+** icon next to Toolkits, then click **+ Create new Toolkit**.
+    3. Select **Jira** as the toolkit type and enter a name (e.g., `MyJiraToolkit`).
+    4. In the **Configuration** section, click the credentials dropdown and select **+ New credentials**.
+       - You are redirected to the **Create Credentials** page.
+       - Select **Jira** as the credential type, enter your Jira base URL and authentication details, then click **Save**.
+    5. Return to the toolkit canvas. Click the **refresh icon** next to the credentials field, then select your new credential from the dropdown.
+    6. Select an embedding model (e.g., `text-embedding-3-small`) and a vector store.
+    7. Enable the tools you need (e.g., **Search using JQL**, **Create issue**).
+    8. Click **Create**, then close the Canvas with **X**.
+
+    Your Jira toolkit now appears in the Participants panel. You can ask the AI Jira-related questions like:
+
+    ```text
+    Find all open bugs in project ABC
+    ```
+
+    <Note>
+      After creating a credential in a new tab, return to the toolkit canvas and click the **refresh icon** next to the credentials dropdown to load the new credential.
+    </Note>
+  </Step>
+
+  <Step title="Create your first agent">
+    Agents save your configuration — instructions, model, and toolkits — for reuse across multiple conversations.
+
+    1. In the **Participants** panel, find the **Agents** section.
+    2. Click the **+** icon, then click **+ Create new**.
+    3. In the Agent Canvas, fill in:
+       - **Name** — a short, descriptive name (e.g., `Jira Assistant`)
+       - **Description** — what the agent does (e.g., `Helps manage Jira tickets and queries`)
+       - **Instructions** — how the agent should behave (e.g., `You are a Jira assistant. Help users search for tickets, create issues, and analyze project data. Always use JQL syntax for searches.`)
+    4. Click **Save** to open the advanced configuration.
+    5. Select an LLM model and attach the Jira toolkit you created in the previous step.
+    6. Click **Save**, then close the Canvas with **X**.
+
+    Your agent appears in the Participants panel. To use it, type `#` in the chat input to search for it, select it, click the agent chip to activate it (it highlights), then send a message.
+
+    <Tip>
+      Add a **Welcome Message** and **Conversation Starters** to help others understand what your agent can do. These appear when someone opens the agent for the first time.
+    </Tip>
+
+    **Benefits of creating an agent:**
+    - **Reusability** — use the same setup across multiple conversations
+    - **Consistency** — same instructions and tools every time
+    - **Sharing** — share with teammates in Team projects
+    - **Efficiency** — skip setup and start working immediately
+  </Step>
+</Steps>
+
+## What to explore next
+
+<CardGroup cols={2}>
+  <Card title="Key concepts" icon="lightbulb" href="/getting-started/key-concepts">
+    Understand agents, pipelines, toolkits, credentials, conversations, and artifacts.
+  </Card>
+  <Card title="Chat features" icon="comments" href="/features/chat">
+    Explore file attachments, Canvas editing, multi-agent collaboration, and more.
+  </Card>
+  <Card title="Toolkits and credentials" icon="toolbox" href="/features/toolkits-and-credentials">
+    Connect to GitHub, Confluence, Figma, TestRail, and other services.
+  </Card>
+  <Card title="System health check" icon="circle-check" href="/getting-started/system-health-checklist">
+    Verify your setup is working correctly and resolve common issues.
+  </Card>
+</CardGroup>

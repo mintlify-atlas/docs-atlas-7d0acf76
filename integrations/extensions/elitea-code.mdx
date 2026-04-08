@@ -1,0 +1,72 @@
+---
+title: "Elitea Code"
+description: "AI-powered IDE extension for VS Code and IntelliJ that integrates Elitea agents and prompts into your coding workflow."
+---
+
+<Warning>
+  **Elitea Code is deprecated** and no longer actively developed. Existing functionality may still work, but compatibility with future IDE versions is not guaranteed. No further updates or bug fixes are planned. Consider using the [Elitea Code Chat](/integrations/extensions/elitea-code-chat) extension instead.
+</Warning>
+
+**Elitea Code** is an IDE extension for VS Code and IntelliJ that brings Elitea agents, prompts, and toolkits directly into your development environment. It provides AI-powered code suggestions, test generation, documentation, and code explanation without leaving your IDE.
+
+## Key features
+
+- AI-powered code suggestions and completions
+- Automated generation of unit tests and integration tests
+- Automatic code commenting and documentation
+- Code explanation and optimization recommendations
+- Access to your Elitea project's agents and prompts
+- Folder sharing with teammates for collaborative prompt libraries
+
+## Installation
+
+<Tabs>
+  <Tab title="VS Code">
+    <Steps>
+      <Step title="Install the extension">
+        Open VS Code, go to **Extensions** (Ctrl+Shift+X), search for **Elite Code**, and click **Install**.
+      </Step>
+      <Step title="Get configuration from Elitea">
+        In Elitea, go to **Settings → Personal Tokens**. Create a new token, then select an LLM model from the **Integration Option** dropdown. Click **Download VS Code Settings** to download a pre-filled `settings.json`.
+      </Step>
+      <Step title="Apply the configuration">
+        Open your project in VS Code. In the `.vscode` folder, open (or create) `settings.json` and paste the content from the downloaded file.
+
+        ```json .vscode/settings.json
+        {
+          "eliteaCode.serverUrl": "https://next.elitea.ai",
+          "eliteaCode.projectId": "YOUR_PROJECT_ID",
+          "eliteaCode.integrationUid": "YOUR_INTEGRATION_UID",
+          "eliteaCode.model": "gpt-4o",
+          "eliteaCode.authToken": "YOUR_PAT_TOKEN"
+        }
+        ```
+      </Step>
+      <Step title="Verify the settings">
+        Go to **Extensions → Elitea Code → Extension Settings → Workspace** tab and confirm all parameters are populated correctly.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="IntelliJ">
+    <Steps>
+      <Step title="Install the plugin">
+        Open IntelliJ IDEA, go to **Settings → Plugins**, search for **Elitea Code**, and install it.
+      </Step>
+      <Step title="Get configuration from Elitea">
+        In Elitea, go to **Settings → Personal Tokens**. Create a token, select your model, and click **Download JetBrains Settings**.
+      </Step>
+      <Step title="Apply the configuration">
+        In IntelliJ, go to **Settings → Tools → Elitea Code** and paste in your Project ID, Server URL, token, and integration UID from the downloaded configuration.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+<CardGroup cols={2}>
+  <Card title="Elitea Code Chat" icon="message" href="/integrations/extensions/elitea-code-chat">
+    The next-generation chat extension for IDEs.
+  </Card>
+  <Card title="Personal tokens" icon="key" href="/platform/personal-tokens-and-secrets">
+    Create and manage your Personal Access Tokens.
+  </Card>
+</CardGroup>

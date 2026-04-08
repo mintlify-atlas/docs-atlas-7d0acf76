@@ -1,0 +1,85 @@
+---
+title: "Productivity tools"
+description: "Connect Elitea to Slack, Figma, PowerPoint, SQL, Memory, Artifact, and other productivity toolkits."
+---
+
+Productivity toolkits extend Elitea agents with communication, file, design, data, and storage capabilities.
+
+## Slack
+
+The Slack toolkit lets agents send messages, post to channels, and read recent channel history. Use it to notify teams, summarize discussions, or trigger Slack workflows from Elitea pipelines.
+
+**Authentication:** Create a Slack app in your workspace with the required bot scopes:
+- `chat:write` — post messages
+- `channels:read` — list channels
+- `channels:history` — read channel history
+
+Use the Slack Bot Token (starts with `xoxb-`) as the credential.
+
+## Figma
+
+The Figma toolkit connects to Figma design files. Agents can read file structure, node properties, and comments, and index Figma content for semantic search over design assets.
+
+**Authentication:** Use a Figma Personal Access Token from your Figma account → Settings → Security → Personal access tokens.
+
+**Available tools:** Get file details, read nodes, list comments, index design content.
+
+## PowerPoint
+
+The PowerPoint toolkit creates and modifies Microsoft PowerPoint presentations. Agents can create slides, add text and images, and format content — useful for automatically generating reports and presentations.
+
+**No external authentication required** — the toolkit works with files in Artifact storage.
+
+## Google Places
+
+The Google Places toolkit queries the Google Places API for location data. Agents can search for places, get place details (address, hours, ratings), and find nearby locations.
+
+**Authentication:** Use a Google Cloud API key with the Places API enabled.
+
+## Memory
+
+The Memory toolkit provides persistent key-value storage for agents. Agents can store facts, user preferences, or intermediate results and retrieve them in future conversations.
+
+**No external authentication required** — data is stored within Elitea.
+
+**Available tools:** Store value, retrieve value, list keys, delete key.
+
+<Tip>
+  Use the Memory toolkit to build agents that remember user preferences or track progress across multiple conversations.
+</Tip>
+
+## SQL
+
+The SQL toolkit connects agents to relational databases. Agents can execute SELECT queries, list tables, and describe schemas. Use for data analysis, reporting, and grounding agent responses in your organization's data.
+
+**Authentication:** Provide a database connection string (supports PostgreSQL, MySQL, SQLite, and others).
+
+<Warning>
+  Configure your SQL credential with a read-only database user to prevent agents from accidentally modifying data.
+</Warning>
+
+## Syngen
+
+The Syngen toolkit connects to the Syngen synthetic data generation platform. Use it to generate realistic test data from schemas or sample records.
+
+**Authentication:** Use a Syngen API token.
+
+## Artifact
+
+The Artifact toolkit provides file storage buckets that persist across conversations. Agents and pipelines can create, read, update, and delete text-based files. Files are retained for 30 days by default.
+
+**No external authentication required** — storage is managed within Elitea.
+
+**Common uses:**
+- Store pipeline outputs for use by downstream agents
+- Share files between multiple agents in a conversation
+- Store attachment files uploaded in Chat
+
+<CardGroup cols={2}>
+  <Card title="Artifacts feature overview" icon="box-archive" href="/features/artifacts">
+    Learn more about Artifact storage in Elitea.
+  </Card>
+  <Card title="Toolkit overview" icon="toolbox" href="/integrations/toolkits/overview">
+    See all available Elitea toolkits.
+  </Card>
+</CardGroup>

@@ -1,0 +1,138 @@
+{
+  "projectType": "saas",
+  "projectName": "Elitea",
+  "projectDescription": "Elitea is an enterprise AI platform that enables teams to build, manage, and collaborate on AI agents, pipelines, and toolkits powered by large language models.",
+  "theme": "palm",
+  "primaryColor": "#41c6e9",
+  "lightColor": "#b46dbb",
+  "darkColor": "#1d2438",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "getting-started/quickstart",
+              "getting-started/key-concepts",
+              "getting-started/system-health-checklist"
+            ]
+          },
+          {
+            "group": "Core Features",
+            "pages": [
+              "features/chat",
+              "features/agents",
+              "features/pipelines",
+              "features/toolkits-and-credentials",
+              "features/artifacts",
+              "features/indexing",
+              "features/mcps"
+            ]
+          },
+          {
+            "group": "How-To Guides",
+            "pages": [
+              "how-tos/using-chat",
+              "how-tos/agents-and-pipelines",
+              "how-tos/credentials-and-toolkits",
+              "how-tos/indexing",
+              "how-tos/entity-management"
+            ]
+          },
+          {
+            "group": "Platform Settings",
+            "pages": [
+              "platform/settings-overview",
+              "platform/ai-configuration",
+              "platform/users-and-access",
+              "platform/personal-tokens-and-secrets"
+            ]
+          },
+          {
+            "group": "Support",
+            "pages": [
+              "support/faqs",
+              "support/troubleshooting",
+              "support/contact"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Integrations",
+        "groups": [
+          {
+            "group": "MCP Servers",
+            "pages": [
+              "integrations/mcp/overview",
+              "integrations/mcp/server-stdio",
+              "integrations/mcp/client-stdio",
+              "integrations/mcp/remote-mcp",
+              "integrations/mcp/server-sse"
+            ]
+          },
+          {
+            "group": "Toolkits",
+            "pages": [
+              "integrations/toolkits/overview",
+              "integrations/toolkits/development-tools",
+              "integrations/toolkits/project-management",
+              "integrations/toolkits/testing-tools",
+              "integrations/toolkits/productivity-tools"
+            ]
+          },
+          {
+            "group": "Extensions & Third-Party",
+            "pages": [
+              "integrations/extensions/elitea-code",
+              "integrations/extensions/elitea-code-chat",
+              "integrations/third-party/api-usage",
+              "integrations/third-party/power-automate",
+              "integrations/third-party/langfuse"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Release Notes",
+        "groups": [
+          {
+            "group": "Release Notes",
+            "pages": [
+              "release-notes/current",
+              "release-notes/archive",
+              "release-notes/migration-guide"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "AI Agents — Build virtual assistants that execute complex tasks using LLMs, external toolkits, and integrations",
+    "Pipelines — Visual workflow builder for automating multi-step AI-driven processes",
+    "Chat Interface — Unified chat experience connecting agents, pipelines, and language models",
+    "Toolkits — 30+ pre-built integrations with tools like GitHub, Jira, Confluence, Slack, and more",
+    "Indexing — Semantic search and retrieval over connected knowledge sources",
+    "MCP Support — Connect to Model Context Protocol servers (local STDIO or remote)",
+    "Artifacts — Temporary file storage shared across agents and pipelines",
+    "Credentials Management — Secure storage for API keys and authentication tokens",
+    "VS Code & IntelliJ Extensions — IDE integrations for AI-assisted development",
+    "Agents Studio — Advanced environment for building and testing complex agent configurations"
+  ],
+  "publicApiSurface": [
+    "Chat API — Send messages and receive AI-generated responses",
+    "Agents API — Create, update, and invoke AI agents",
+    "Pipelines API — Trigger and manage pipeline execution",
+    "Toolkits API — Configure and test toolkit integrations",
+    "Artifacts API — Create, read, update, and delete artifact files",
+    "Credentials API — Manage authentication credentials for external services",
+    "Indexing API — Create and query semantic indexes over data sources",
+    "MCP Server API — Expose tools via Model Context Protocol",
+    "Personal Access Tokens — Authenticate API calls with scoped tokens",
+    "Webhooks — Receive event notifications from toolkit actions"
+  ]
+}

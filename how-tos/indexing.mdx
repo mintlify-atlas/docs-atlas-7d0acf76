@@ -1,0 +1,91 @@
+---
+title: "Setting Up Indexes"
+description: "Create and manage semantic indexes to give your agents and pipelines grounded, searchable knowledge."
+---
+
+Indexing turns content from external tools — repositories, wikis, Jira issues, design files, and test systems — into searchable knowledge that agents, pipelines, and chat conversations can retrieve with natural language queries.
+
+<Note>
+  Indexing requires a PgVector storage configuration and an embedding model configured in **Settings → AI Configuration**. Both private and team projects have shared defaults available.
+</Note>
+
+## Supported sources
+
+| Category | Toolkits |
+|----------|----------|
+| **Repositories** | GitHub, GitLab, Bitbucket, ADO Repos |
+| **Wikis** | Confluence, SharePoint, ADO Wiki |
+| **Issues & boards** | Jira, ADO Boards, ADO Plans |
+| **Files** | Artifacts, SharePoint |
+| **Designs** | Figma |
+| **Test management** | TestRail, Xray Cloud, Zephyr Scale, Zephyr Enterprise |
+
+## Creating your first index
+
+<Steps>
+  <Step title="Configure your toolkit with credentials">
+    Navigate to **Toolkits** and open the toolkit you want to index (e.g., your GitHub toolkit). Ensure it has a valid credential attached. All toolkits except Artifact require credentials.
+  </Step>
+  <Step title="Open the Indexes tab">
+    In the toolkit configuration page, click the **Indexes** tab. You'll see a list of existing indexes (empty on first use) and an **Add Index** button.
+  </Step>
+  <Step title="Configure PgVector and embedding model">
+    In the index creation form, select your **PgVector configuration** from the dropdown. If none exists, click **New private pgvector credentials** and enter your connection string. Then select an **Embedding Model** (e.g., text-embedding-3-small).
+  </Step>
+  <Step title="Set the index scope">
+    Configure what to index — for example, a specific GitHub repository and branch, a Confluence space key, or a Jira project. The available fields depend on your toolkit type.
+  </Step>
+  <Step title="Run the index">
+    Click **Index Data** to start indexing. You'll see real-time progress in the Indexes tab. Status indicators show: Pending, Running, Completed, or Failed.
+  </Step>
+</Steps>
+
+## Using indexes in chat and agents
+
+Once an index is created, agents and pipelines with access to that toolkit can use it automatically. In Chat, add the toolkit as a participant and ask questions — the agent uses **Search Index** to retrieve relevant chunks before responding.
+
+You can also explicitly invoke indexing tools in Chat:
+- **Index Data** — create or update an index for a chosen scope
+- **Search Index** — run a semantic search query against existing indexes
+- **Stepback Search Index** — advanced search using broader context for improved relevance
+- **Remove Index** — delete an existing index
+- **List Collections** — list available index collections
+
+## Scheduling recurring indexing
+
+To keep indexes fresh as content changes:
+
+<Steps>
+  <Step title="Open the Indexes tab">
+    Go to your toolkit's **Indexes** tab and click the index you want to schedule.
+  </Step>
+  <Step title="Enable scheduling">
+    Toggle **Schedule Indexing** and set your preferred frequency (hourly, daily, weekly). The system will automatically re-run indexing on that schedule.
+  </Step>
+  <Step title="Save the configuration">
+    Click **Save**. The next scheduled run time is shown in the index details.
+  </Step>
+</Steps>
+
+## Vector search parameters
+
+When searching indexes, you can tune the retrieval quality:
+
+| Parameter | Description | Default |
+|-----------|-------------|---------|
+| **Top K** | Number of results to return | 5 |
+| **Score threshold** | Minimum similarity score (0–1) | 0.5 |
+| **Chunk overlap** | Token overlap between adjacent chunks | 50 |
+
+<Tip>
+  Start with default parameters and adjust based on the quality of agent responses. If responses are missing context, try increasing **Top K** or lowering the **Score threshold**.
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="Indexing feature overview" icon="database" href="/features/indexing">
+    Learn more about how indexing works in Elitea.
+  </Card>
+  <Card title="Toolkit integrations" icon="plug" href="/integrations/toolkits/overview">
+    See all toolkits that support indexing.
+  </Card>
+</CardGroup>

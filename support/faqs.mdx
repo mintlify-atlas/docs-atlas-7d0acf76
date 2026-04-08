@@ -1,0 +1,55 @@
+---
+title: "FAQs"
+description: "Answers to frequently asked questions about using Elitea."
+---
+
+<AccordionGroup>
+  <Accordion title="Why can't I see my Private project after logging in?">
+    Your Private project takes up to 5 minutes to initialize on first login. You'll land in the Public project by default. Wait a few minutes, then use the **Project Selector** in the sidebar to switch to your **Private** project.
+  </Accordion>
+
+  <Accordion title="How do I add an agent to a conversation?">
+    In the Chat message input, type `#` to open the participant search dropdown. Type the agent's name and select it. You can also click the **+** icon next to **agents** in the Participants panel on the right side of the conversation.
+  </Accordion>
+
+  <Accordion title="How do I integrate Confluence as a data source?">
+    Create a Confluence credential in **Settings → Secrets** with your Confluence URL, API token, and username. Then create a Confluence toolkit and attach the credential. In the toolkit's **Indexes** tab, configure a new index specifying your space key, page IDs, or labels. Click **Index Data** to start indexing.
+  </Accordion>
+
+  <Accordion title="Can I share an agent with teammates?">
+    Yes. Open the agent, click the version dropdown in the toolbar, then use the **...** menu → **Share** to copy a direct link. Your teammate must have access to the project to open the link. You can also export the agent as a file via **...** → **Export** and send it to them for import into their own project.
+  </Accordion>
+
+  <Accordion title="How do I use my agent from the API?">
+    You need a Personal Access Token (PAT). Go to **Settings → Personal Tokens**, create a token, and copy it. Use it as a Bearer token in your API requests to `https://next.elitea.ai/api/v1/`. See the [API Integration Guide](/integrations/third-party/api-usage) for full examples.
+  </Accordion>
+
+  <Accordion title="Why is my pipeline failing at a specific node?">
+    In the pipeline configuration tab, run the pipeline to see nodes highlighted during execution. Click **Run details** at the top of the flow to inspect the current state variable values and see which node stopped the pipeline. Check the error message — it typically specifies the node name (e.g., "During task with name 'Agent3'").
+  </Accordion>
+
+  <Accordion title="How do I keep indexes up to date?">
+    In your toolkit's **Indexes** tab, open the index configuration and enable **Schedule Indexing**. Set your preferred frequency (hourly, daily, weekly). Elitea will automatically re-run the index on that schedule.
+  </Accordion>
+
+  <Accordion title="What's the difference between a Toolkit and a Credential?">
+    A **Credential** stores authentication information (API key, token, username/password) for an external service. A **Toolkit** defines how to interact with that service (which tools are available, what they do) and references a credential to authenticate. You always create a credential first, then attach it to a toolkit.
+  </Accordion>
+
+  <Accordion title="How do I enable context management for long conversations?">
+    Go to **Settings → Secrets** and create a secret with the name `context_manager` and value `true`. After saving, a **Context Budget** widget will appear in Chat, Agent, and Pipeline interfaces after the first message is sent.
+  </Accordion>
+
+  <Accordion title="What does 'Make Public' do to a conversation?">
+    Making a conversation public makes it visible to all members of the team project. **This action is irreversible** — you cannot convert a public conversation back to private. Only use this when you want the entire project team to see the conversation.
+  </Accordion>
+</AccordionGroup>
+
+<CardGroup cols={2}>
+  <Card title="Troubleshooting" icon="wrench" href="/support/troubleshooting">
+    Solutions to common errors and issues.
+  </Card>
+  <Card title="Contact support" icon="envelope" href="/support/contact">
+    Get help from the Elitea support team.
+  </Card>
+</CardGroup>

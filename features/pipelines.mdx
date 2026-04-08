@@ -1,0 +1,175 @@
+---
+title: "Pipelines"
+description: "Visual workflow builder for automating AI processes in Elitea"
+---
+
+**Pipelines** are visual, automated workflows that orchestrate complex multi-step processes. Where an agent handles a focused task in conversation, a pipeline coordinates sequences of actions — LLM calls, service integrations, conditional logic, loops, and agent handoffs — into a structured, reproducible workflow.
+
+Use pipelines when you need predictable, repeatable automation across multiple systems: generating test cases from Jira user stories, routing approval requests, processing data from several sources, or chaining specialized agents into a single workflow.
+
+## When to use pipelines vs. agents
+
+| Use pipelines when... | Use agents when... |
+|---|---|
+| You have a defined sequence of steps | You want free-form conversational interaction |
+| You need conditional logic or branching | The task is focused and single-purpose |
+| You're connecting multiple external services | The workflow is straightforward without complex branching |
+| You need to coordinate multiple agents | Users need to explore information dynamically |
+| You're processing or transforming data | |
+
+<Tip>
+Pipelines can include agents as nodes. Use agents for specialized subtasks within a larger pipeline workflow.
+</Tip>
+
+## Creating a pipeline
+
+<Steps>
+  <Step title="Click + Create">
+    In the **Pipelines** menu, click the **+ Create** button in the sidebar.
+  </Step>
+  <Step title="Fill in the general section">
+    Enter a **Name** and **Description**. Optionally add **Tags**, a **Welcome Message**, and **Conversation Starters**.
+  </Step>
+  <Step title="Configure advanced settings (optional)">
+    Set a **Step Limit** to cap how many tool execution steps the pipeline can make per turn (default: 25, range: 0–999).
+  </Step>
+  <Step title="Save">
+    Click **Save**. This creates the `base` version. The pipeline editor opens — use the **Flow/YAML toggle** at the top of the editor to switch between visual and code-based design.
+  </Step>
+  <Step title="Add toolkits and integrations">
+    Navigate to the **TOOLKITS** section to connect external services. Toolkit integration becomes available after the first save.
+  </Step>
+</Steps>
+
+## Pipeline state
+
+State is the pipeline's memory — a set of key-value pairs that persist throughout execution. State variables can be read and written by any node, making it possible to pass data between steps, implement conditional logic, and track progress.
+
+Every pipeline includes two built-in state variables:
+
+- **`inputs`** — captures user input provided when the pipeline is triggered
+- **`messages`** — stores conversation history throughout execution
+
+**To add a custom state variable:**
+
+1. In the left panel, click **+ Context** in the **State** section
+2. Enter a variable name (e.g., `project_id`, `analysis_result`)
+3. Optionally set a default value
+4. Click **Save**
+
+Reference custom state variables in node configurations using `{{state.variable_name}}`.
+
+## Flow Designer
+
+The **Flow Designer** is the visual editor for building pipelines. In this mode you can:
+
+- Add nodes by clicking the **+** icon and selecting a node type
+- Connect nodes by dragging between them to define the execution path
+- Zoom, pan, and rearrange nodes for clarity
+- Switch to **YAML** mode using the **Flow/YAML toggle** for advanced configuration
+
+### Node types
+
+Pipelines are built from four categories of nodes:
+
+**Interaction nodes** — nodes that involve AI or agents
+
+| Node | Purpose |
+|------|---------|
+| **LLM** | Sends a prompt to a language model and captures the response |
+| **Agent** | Delegates to another Elitea agent for a specialized task |
+
+**Execution nodes** — nodes that call services or run code
+
+| Node | Purpose |
+|------|---------|
+| **Toolkit** | Calls a specific tool in a connected toolkit (e.g., create a Jira issue) |
+| **MCP** | Invokes a tool from a connected Model Context Protocol server |
+| **Code** | Executes custom code logic within the pipeline |
+| **Custom** | Implements specialized functionality with custom configuration |
+
+**Control flow nodes** — nodes that direct the execution path
+
+| Node | Purpose |
+|------|---------|
+| **Router** | Directs execution to one of several paths based on multiple conditions |
+| **Decision** | Implements binary conditional branching |
+
+**Utility nodes** — nodes for data and output management
+
+| Node | Purpose |
+|------|---------|
+| **State Modifier** | Reads from or writes to pipeline state variables |
+| **Printer** | Outputs data to the conversation interface during execution |
+
+## YAML Editor
+
+Switch to **YAML** mode using the **Flow/YAML toggle** for code-based pipeline configuration. The YAML editor is useful for:
+
+- Implementing complex logic that is difficult to express visually
+- Replicating and modifying existing pipeline configurations
+- Version-controlling pipeline definitions in a repository
+- Bulk-editing node configurations
+
+Validate your YAML syntax before saving to ensure the pipeline runs without errors.
+
+## Adding resources
+
+In the **TOOLKITS** section of the pipeline configuration, attach:
+
+- **Toolkits** — integrations with external services
+- **MCPs** — Model Context Protocol servers
+- **Agents** — agents to delegate subtasks to
+- **Pipelines** — other pipelines to chain as nested sub-workflows
+
+## Executing a pipeline
+
+<Steps>
+  <Step title="Select a model">
+    Choose an LLM model from the dropdown in the pipeline interface.
+  </Step>
+  <Step title="Adjust model settings (optional)">
+    Click the **Settings** icon (⚙) to configure reasoning level, creativity, or token limits.
+  </Step>
+  <Step title="Start the pipeline">
+    Click a **Conversation Starter** if configured, or type a message and click **Send**.
+  </Step>
+</Steps>
+
+## Pipeline runs
+
+Each execution creates a **pipeline run** that captures inputs, outputs, state changes, and performance metrics. Access past runs from the **Run History** panel (clock icon in the right panel). From the Run History panel you can:
+
+- Replay any past execution to see exactly what happened
+- Share a direct link to a specific run
+- Compare how different versions performed with the same inputs
+- Restore a past conversation into the test panel for debugging
+
+## Versioning
+
+Pipeline versioning works the same way as agent versioning:
+
+- **Save** updates the `base` version (the always-editable working version)
+- **Save as version** creates a named snapshot — names must be 20 characters or fewer, using only alphanumeric characters, hyphens (`-`), or underscores (`_`). The name `base` is reserved.
+- Switch between versions using the **Version** dropdown
+
+## Exporting, importing, and forking
+
+**Export:** Click the three-dot menu (⋮) → **Export**. Downloads a `.md` file, or `.zip` if the pipeline has nested dependencies.
+
+**Import:** From the **Pipelines** dashboard, click **Import** and upload the file. An Import Wizard shows all entities before you confirm.
+
+**Fork:** Copies the selected version to another project without a file download. Credentials must be reconfigured after forking.
+
+## Context management
+
+Enable the **Context Budget** widget for long-running pipeline conversations by creating a secret named `context_manager` with the value `true` in **Settings** → **Secrets**. The widget tracks token usage in real time and can automatically prune messages or generate summaries to keep execution within model limits.
+
+<CardGroup cols={2}>
+  <Card title="Agents and pipelines how-tos" icon="diagram-project" href="/how-tos/agents-and-pipelines">
+    Guides for building nodes, connections, entry points, and YAML configuration.
+  </Card>
+  <Card title="Agents" icon="robot" href="/features/agents">
+    Create agents to use as nodes inside pipelines.
+  </Card>
+</CardGroup>

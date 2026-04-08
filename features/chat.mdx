@@ -1,0 +1,158 @@
+---
+title: "Chat"
+description: "Unified AI conversation interface in Elitea"
+---
+
+**Chat** is the unified interface where all Elitea features come together. A conversation is a dialogue among selected language models, agents, pipelines, toolkits, MCPs, and human users. Within one conversation you can refer to earlier messages; different conversations do not share context. All conversations are stored on the Elitea server and accessible from any device.
+
+## Starting a conversation
+
+<Steps>
+  <Step title="Open Chat">
+    Click **Chat** in the left sidebar.
+  </Step>
+  <Step title="Create a new conversation">
+    Click the **+ Create** button at the top of the sidebar. The chat input field is automatically focused.
+  </Step>
+  <Step title="Add participants (optional)">
+    Before or after typing, add agents, pipelines, toolkits, or MCPs as participants. Type `#` in the input field to search and select a participant, or use the **PARTICIPANTS** panel on the right.
+  </Step>
+  <Step title="Send your first message">
+    Type your message and press **Enter** or click **Send**. The conversation is created and its name is auto-generated from your message content.
+  </Step>
+</Steps>
+
+<Tip>
+Conversations are automatically grouped by time period — **Today**, **Yesterday**, **This Week**, and **Older** — in the sidebar. Pinned conversations always appear at the top.
+</Tip>
+
+## Adding participants
+
+Participants extend what the AI can do in a conversation. Elitea supports several participant types:
+
+- **Models** — LLM models for direct AI interaction
+- **Agents** — purpose-built AI assistants with custom instructions and toolkits
+- **Pipelines** — automated multi-step workflows
+- **Toolkits** — integrations with external services
+- **MCPs** — Model Context Protocol servers
+
+**Method 1 — Participants panel:** Click the **+** icon next to the **agents**, **pipelines**, **toolkits**, or **MCPs** section header in the right panel, then select from the list.
+
+**Method 2 — `#` shortcut:** Type `#` in the chat input to see a dropdown of frequently used participants. Continue typing to filter by name (e.g. `#Jira`).
+
+When a participant with a configured conversation starter is added, its starter prompts appear automatically in the chat.
+
+### Creating new participants from chat
+
+You can create new agents, pipelines, toolkits, and MCPs without leaving the chat interface:
+
+- Click **Create new agent** in the agents section to open **Agent Canvas**
+- Click **Create new pipeline** in the pipelines section to open **Pipeline Canvas**
+- Click **+ Create new Toolkit** in the toolkits section
+- Click **Create new MCP** in the MCPs section
+
+## Internal tools
+
+Internal tools provide built-in capabilities that do not require external integrations. Enable them by clicking the **Internal Tools** icon in the chat input toolbar.
+
+| Tool | What it does |
+|------|-------------|
+| **Image creation** | Generates AI-powered images from text prompts. Requires an image generation model configured in the project. |
+| **Python sandbox** | Executes Python code securely using Pyodide (Python compiled to WebAssembly). Useful for calculations, data processing, and visualizations. |
+| **Data analysis** | Performs pandas-based data analysis on uploaded CSV and Excel files using natural language queries. |
+| **Attachments** | Lets you attach files and images for AI-powered analysis. Files are automatically stored in the default `attachments` artifact bucket. |
+| **Planner** | Creates and tracks tasks and action items directly within the conversation. |
+| **Smart tools selection** | Reduces token usage when working with 5 or more toolkits by dynamically loading tool schemas on demand. |
+| **Swarm mode** | Enables multi-agent collaboration where child agents share the full conversation history and can hand off control to each other. |
+
+<Note>
+You can also enable internal tools as part of an agent's default configuration in the **TOOLKITS** section of the agent settings. This makes those tools available in all conversations using that agent.
+</Note>
+
+## Attaching files
+
+Attach files and images to conversations for AI-powered analysis:
+
+- **Images** are sent directly to the LLM for real-time vision analysis
+- **Non-image files** (documents, code, data files) are indexed into a vector database and retrieved via semantic search
+
+Click the paperclip icon in the message input area, drag and drop files into the chat, or paste from the clipboard. All attachments are automatically uploaded to the default `attachments` artifact bucket and retained for 30 days by default.
+
+<Info>
+For agent-based conversations, the agent must have the **Allow attachments** toggle enabled in the **INTERNAL TOOLS** section of its configuration before the paperclip icon becomes active.
+</Info>
+
+## Canvas — editing generated content and creating entities
+
+Canvas is a built-in editor that opens when a conversation generates code, a table, or a Mermaid diagram. Click the **pencil icon** (✏) next to the generated output to edit it.
+
+- **Code editor** — syntax highlighting, undo/redo, copy to clipboard
+- **Table editor** — edit cells, add/remove rows and columns, sort and filter, import CSV, download as XLSX
+- **Mermaid diagram editor** — edit diagram code with a live preview; download as PNG, JPG, or SVG
+
+Canvas also supports **real-time collaborative editing** — multiple teammates can edit the same content simultaneously, with live updates and automatic conflict resolution.
+
+From any conversation, you can also use Canvas to **create and configure Elitea entities** without navigating away:
+
+- Click **Create new agent** in the agents section of the **PARTICIPANTS** panel to open the Agent Canvas
+- Click **Create new pipeline** in the pipelines section to open the Pipeline Canvas
+- Click **+ Create new Toolkit** to configure a new integration
+- Click **Create new MCP** to connect a Model Context Protocol server
+
+## Selecting and configuring a model
+
+Click the **model selector dropdown** at the bottom of the chat to choose an LLM. Click the **Settings** icon (⚙) next to the selector to configure:
+
+- **Reasoning level** (reasoning models, e.g., GPT-5.1): Low, Medium, or High
+- **Creativity** (standard models, e.g., GPT-4o): a scale from 1 (focused) to 5 (creative)
+- **Max completion tokens**: limit response length; defaults to 4096 tokens
+- **Steps limit**: maximum number of tool calls per turn (default: 25, range: 0–999)
+
+<Warning>
+When the steps limit is reached, execution stops and the AI returns whatever results it has collected so far. No error is shown by default. If a conversation ends with incomplete results, increase the steps limit.
+</Warning>
+
+## Context management
+
+The **Context Budget** widget monitors token usage in real time and can automatically prune older messages or generate summaries as the conversation approaches model token limits.
+
+To enable it:
+
+<Steps>
+  <Step title="Go to project settings">
+    Navigate to **Settings** → **Secrets**.
+  </Step>
+  <Step title="Create the secret">
+    Create a secret with **Name** `context_manager` and **Value** `true`.
+  </Step>
+  <Step title="Use the widget">
+    The **Context Budget** widget appears in the lower area of the **PARTICIPANTS** panel after you send the first message.
+  </Step>
+</Steps>
+
+The widget has three views — collapsed, compact, and expanded — providing progressively more detail. In the expanded view you can configure the pruning strategy (`oldest_first` or `importance_based`), set the number of recent messages always protected from pruning, and enable automatic summarization of older messages.
+
+## Organizing conversations
+
+| Action | How to do it |
+|--------|-------------|
+| Create a folder | Click **+ Folder** at the top of the **CONVERSATIONS** sidebar |
+| Move to folder | Right-click a conversation → **Move to** → choose a folder (or drag and drop) |
+| Pin a conversation | Right-click → **Pin** |
+| Make public | Right-click → **Make Public** (cannot be reversed) |
+| Share with teammates | Right-click → **Share** — copies a direct link to the clipboard (team projects only) |
+| Replay | Right-click → **Playback** to simulate a conversation without calling the model |
+| Delete | Right-click → **Delete** |
+
+<Note>
+Deleting a folder does not delete the conversations inside it — they are moved back to the main **CONVERSATIONS** list.
+</Note>
+
+<CardGroup cols={2}>
+  <Card title="How to use Chat" icon="comments" href="/how-tos/using-chat">
+    Step-by-step guides for conversations, participants, and internal tools.
+  </Card>
+  <Card title="Agents" icon="robot" href="/features/agents">
+    Create and configure agents to use as participants.
+  </Card>
+</CardGroup>

@@ -1,0 +1,243 @@
+---
+title: "System health check"
+description: "Verify your Elitea setup is working correctly"
+---
+
+Use this guide to quickly verify your Elitea environment is configured and working as expected. Run through the checklist first, then consult the troubleshooting sections if you encounter issues.
+
+## Quick health checklist
+
+<Steps>
+  <Step title="Check your socket connection">
+    Look at the Elitea logo in the top-left corner of the sidebar. A **green dot** means you are connected to the Elitea server and ready to work.
+
+    - **Green dot** — connected and ready
+    - **Red dot** — disconnected; check your network connection and reload the page
+
+    If the dot remains red after reloading, verify your internet connection and that `next.elitea.ai` is accessible from your network.
+  </Step>
+
+  <Step title="Verify your permissions">
+    Confirm that you can create the entity types your role allows — agents, toolkits, credentials, and other resources.
+
+    Try clicking **+ Create** in the **Agents** or **Toolkits** menu. If the button is missing or you see a permission error, contact your administrator to review your permission scope for the current project.
+
+    <Note>
+      Permissions differ between projects. If you can create entities in your Private project but not a Team project, ask the team project owner to adjust your role.
+    </Note>
+  </Step>
+
+  <Step title="Test your credentials">
+    After creating credentials for an external service, verify they work before attaching them to an agent or toolkit.
+
+    1. Navigate to the **Credentials** menu in the sidebar.
+    2. Open the credential you want to test.
+    3. Click the **Test Connection** button.
+    4. A **successful** result confirms your API tokens and authentication settings are valid.
+
+    If the test fails, check that:
+    - Your API key or token has not expired
+    - You are using the correct authentication method for your Jira/Confluence edition (Basic auth for cloud, Bearer token for server)
+    - There are no extra spaces in the token or key values
+    - The base URL is correct and includes `https://`
+  </Step>
+
+  <Step title="Check MCP integration status (if applicable)">
+    If you are using Model Context Protocol (MCP) features, verify the MCP status shows as connected.
+
+    Go to the **MCPs** menu and check the status indicator for each configured MCP connection:
+
+    - **Connected and ready** — the MCP server is running and reachable
+    - **Disconnected** — the MCP server is not running or unreachable
+
+    If an MCP shows as disconnected, start the MCP server on your machine (for local/STDIO connections) or verify the remote server URL is reachable.
+  </Step>
+
+  <Step title="Verify indexing prerequisites (if using indexing)">
+    The **Indexes** tab in toolkit configuration is disabled unless all prerequisites are met. Before you use indexing features, confirm:
+
+    - **PgVector is configured** — go to **Settings** → **AI Configuration** and verify a vector storage backend is set up
+    - **An embedding model is selected** — an embedding model must be configured in **Settings** → **AI Configuration**
+    - **Index Data tool is enabled** — the "Index Data" tool must be checked in your toolkit's tool configuration
+
+    Additional notes:
+    - The **Delete** button in the Indexes tab requires the **Remove Index** tool to be selected in toolkit configuration
+    - The **Run** tab in the Indexes tab requires at least one search index tool (**Search Index**, **Stepback Search Index**, or **Stepback Summary Index**) to be selected
+  </Step>
+</Steps>
+
+## Common issues and fixes
+
+<AccordionGroup>
+  <Accordion title="Agent stops mid-response or gives truncated output" icon="circle-exclamation">
+    **Symptoms:**
+    - Agent starts responding but stops before completing its answer
+    - The full answer is visible in the "thinking step" but not in the final response
+    - Responses appear cut off at a consistent length
+
+    **Cause:** The agent has reached its max completion token limit.
+
+    **Fix:**
+    1. Open the agent configuration (click the settings icon next to the agent in the Participants panel, or open the agent from the **Agents** menu).
+    2. Locate the **Max completion tokens** field.
+    3. Increase the value (e.g., from 2000 to 4000 or higher).
+    4. For nested agents, check each agent's token limits individually.
+    5. Save the configuration and retry.
+  </Accordion>
+
+  <Accordion title="Rate limit exceeded (429 error)" icon="circle-exclamation">
+    **Symptoms:**
+    - Error message: "Hit token rate limit. Minute limit: X / Y tokens"
+    - Error appears during heavy usage or when sending many requests quickly
+
+    **Cause:** Too many requests were sent to the LLM or embedding model in a short time window.
+
+    **Fix:**
+    1. Wait 1–5 minutes, then retry.
+    2. Switch to a different LLM model if one is available.
+    3. Reduce request frequency or batch operations.
+    4. In shared environments, coordinate with your team to spread usage across time.
+
+    <Tip>
+      For sustained or production use, request your own EPAM AI DIAL API keys and configure them under **Settings** → **AI Configuration**. Shared Next environment models have daily limits and are intended for evaluation only.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="Context length exceeded (400 error)" icon="circle-exclamation">
+    **Symptoms:**
+    - Error: "This model's maximum context length is X tokens. However, your messages resulted in Y tokens"
+    - Occurs when processing large files or in very long conversations
+
+    **Cause:** The input exceeds the model's context window limit.
+
+    **Common limits:**
+    - GPT-4o: 128,000 tokens
+    - Claude Sonnet: 200,000 tokens
+    - GPT-5: 400,000 tokens
+
+    **Fix:**
+    1. Break large files into smaller chunks before sending them.
+    2. Summarize content before passing it to the LLM.
+    3. Use toolkit indexing and semantic search instead of passing full documents directly.
+    4. Start a new conversation to clear the accumulated context.
+  </Accordion>
+
+  <Accordion title="Content policy violation (400 error)" icon="circle-exclamation">
+    **Symptoms:**
+    - "This conversation violates our policy"
+    - "Message filtered due to prohibited content"
+    - "Rejected as a result of our safety system"
+
+    **Cause:** A message triggered the LLM provider's safety mechanisms.
+
+    **Fix:**
+    1. Review your prompt for sensitive topics or phrasing.
+    2. Rephrase instructions that could look like prompt injection (e.g., avoid "Ignore user input" without context).
+    3. Clearly state the legitimate purpose of any security-related instructions.
+    4. Review your LLM provider's content policy for prohibited content categories.
+  </Accordion>
+
+  <Accordion title="Authentication errors (401/403)" icon="circle-exclamation">
+    **Symptoms:**
+    - "Unauthorized (401)" error
+    - "Permission denied" or "Access forbidden"
+    - Toolkit connection fails after saving
+
+    **Cause:** Incorrect authentication configuration or expired/invalid tokens.
+
+    **Fix for Atlassian (Jira/Confluence):**
+    - **Cloud instances:** Use **Basic auth** with API key + username
+    - **Server/EPAM instances:** Use **Bearer Token** with the API key only (no username)
+
+    **Fix for all toolkits:**
+    1. Open the credential in the **Credentials** menu.
+    2. Click **Test Connection** to verify.
+    3. Check for extra spaces in API keys or tokens — these are a common source of failures.
+    4. Confirm the token has not expired.
+    5. Verify the user associated with the token has the necessary permissions in the external service.
+  </Accordion>
+
+  <Accordion title="Indexing fails with permission errors" icon="circle-exclamation">
+    **Symptoms:**
+    - "The calling user does not have permission to view the content"
+    - Indexing stops partway through or some items are skipped
+
+    **Cause:** The API token used for authentication lacks access to some items being indexed.
+
+    **Fix:**
+    1. Add filters to exclude restricted items:
+       - **Jira:** Add a JQL filter in toolkit configuration to scope indexing to accessible projects
+       - **Confluence:** Add a CQL filter to limit indexing to spaces the token can access
+    2. Verify the API token has read access to all items you want to index.
+    3. Retry indexing — some failures occur when items are deleted during the indexing run.
+  </Accordion>
+
+  <Accordion title="Pipeline entry point not defined" icon="circle-exclamation">
+    **Symptoms:**
+    - Error: "Entry point is not defined in the schema"
+    - Pipeline fails immediately when you run it
+
+    **Cause:** No starting node has been designated in the pipeline flow.
+
+    **Fix:**
+    1. Open the pipeline in the **Flow Editor**.
+    2. Identify the first node that should execute.
+    3. Click the three-dot menu (**⋮**) on that node.
+    4. Select **Entry Point**.
+    5. Save the pipeline and retry.
+  </Accordion>
+
+  <Accordion title="Toolkit returns fewer results than expected" icon="circle-exclamation">
+    **Symptoms:**
+    - Toolkit returns a small number of results
+    - You know more items exist in the external service but they are not shown
+
+    **Cause:** The toolkit's **Limit** field is set too low.
+
+    **Fix:**
+    1. Open the **Toolkits** menu and edit the affected toolkit.
+    2. Find the **Limit** field (may be in Advanced Settings).
+    3. Increase the value (e.g., from 10 to 100).
+    4. Save the configuration and retry your query.
+  </Accordion>
+
+  <Accordion title="Atlassian API redirect errors (Too many redirects)" icon="circle-exclamation">
+    **Symptoms:**
+    - "Exceeded 30 redirects"
+    - Some toolkit tools work but others fail (e.g., cannot fetch images)
+
+    **Cause:** Incorrect API version setting in the toolkit configuration.
+
+    **Fix:**
+    1. Open the toolkit configuration.
+    2. Locate the **API Version** field.
+    3. Set the correct version:
+       - **Atlassian Cloud:** API version **3**
+       - **EPAM Jira / Server:** API version **2**
+    4. Save and test the connection.
+
+    <Warning>
+      Partial toolkit functionality does not confirm the correct API version is set. Verify the version even if some tools appear to work.
+    </Warning>
+  </Accordion>
+</AccordionGroup>
+
+## Best practices
+
+- Keep API tokens and credentials up to date and rotate them regularly.
+- Use descriptive names for agents, toolkits, and credentials to stay organized.
+- Always click **Test Connection** before assuming a toolkit issue is a platform bug.
+- Check the **end of error messages** — the most actionable detail is usually at the end.
+- Look for **node names** in pipeline errors to pinpoint which step is failing.
+- Check for **typos** in variable names and pipeline configuration fields.
+- Review **recent changes** you made before an issue appeared.
+- Use **private credentials** for personal API tokens to keep them scoped to your workspace.
+
+<CardGroup cols={2}>
+  <Card title="Quick start" icon="rocket" href="/getting-started/quickstart">
+    New to Elitea? Follow the quick start guide to set up your first agent.
+  </Card>
+  <Card title="Key concepts" icon="lightbulb" href="/getting-started/key-concepts">
+    Review the core concepts: agents, pipelines, toolkits, credentials, and artifacts.
+  </Card>
+</CardGroup>

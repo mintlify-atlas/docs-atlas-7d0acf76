@@ -1,0 +1,152 @@
+---
+title: "Agents"
+description: "Build AI-powered virtual assistants in Elitea"
+---
+
+**Agents** are customizable AI-powered virtual assistants that automate tasks and streamline workflows. Unlike open-ended AI conversations, agents are purpose-built: you define their behavior through instructions, connect them to external services via toolkits, and choose the AI model that powers them.
+
+An agent can create Jira tickets, review pull requests, analyze data, generate documentation, and more — all based on the instructions and integrations you configure.
+
+## How agents work
+
+Every agent is built around three components:
+
+1. **Instructions** — directives that define how the agent thinks, what it does, and how it makes decisions
+2. **Toolkits and integrations** — connections to external services (GitHub, Jira, Slack, etc.) and internal tools (data analysis, Python sandbox, image creation, etc.)
+3. **AI model configuration** — the LLM and its settings (reasoning level, creativity, token limits)
+
+Once configured, the agent uses natural language processing to interpret requests, interact with connected services, and execute tasks autonomously.
+
+## Creating an agent
+
+<Steps>
+  <Step title="Click + Create">
+    In the **Agents** menu, click the **+ Create** button in the sidebar.
+  </Step>
+  <Step title="Fill in the general section">
+    Enter a **Name** and **Description**. Optionally add **Tags** to make the agent easier to find.
+  </Step>
+  <Step title="Write instructions">
+    In the **Instructions** section, describe what the agent should do and how it should behave. Be specific: include the task scope, decision logic, and how to use connected toolkits.
+  </Step>
+  <Step title="Add a welcome message and conversation starters (optional)">
+    A **Welcome Message** provides context for users starting a conversation with the agent. **Conversation Starters** are predefined prompts that appear as clickable buttons in Chat.
+  </Step>
+  <Step title="Configure advanced settings (optional)">
+    Set a **Step Limit** to cap how many tool calls the agent can make per turn (default: 25, range: 0–999).
+  </Step>
+  <Step title="Save">
+    Click **Save**. The agent configuration page opens with a two-column layout: the settings form on the left and an embedded test chat on the right.
+  </Step>
+</Steps>
+
+## Configuring an agent
+
+### Instructions
+
+Instructions are the core of your agent. They define its behavior, goals, and decision-making logic. You can reference toolkit names in instructions (for example, `"Access_JIRA" toolkit`) to guide the agent on how and when to use each integration.
+
+**Variables** let you parameterize agent behavior without editing instructions each time. Use the `{{variable_name}}` syntax anywhere in instructions — a **Variables** section will appear automatically in the configuration panel for you to supply values.
+
+### Toolkits and integrations
+
+In the **TOOLKITS** section of the agent configuration, attach:
+
+- **Toolkits** — integrations with external services like Jira, GitHub, Confluence, TestRail, and more
+- **MCPs** — Model Context Protocol servers for additional capabilities
+- **Agents** — other agents to delegate subtasks to (nested agents)
+- **Pipelines** — pipelines to invoke as part of a workflow
+
+Use the **+Toolkit**, **+MCP**, **+Agent**, and **+Pipeline** buttons to search and add resources. Changes are saved automatically.
+
+### Internal tools
+
+The **INTERNAL TOOLS** subsection within **TOOLKITS** lets you enable built-in capabilities:
+
+| Tool | Description |
+|------|-------------|
+| **Attachments** | Allows users to attach files for AI-powered analysis |
+| **Image creation** | Generates AI images from text prompts |
+| **Data analysis** | Analyzes CSV/Excel files with pandas and natural language queries |
+| **Planner** | Structures complex tasks into manageable steps |
+| **Python sandbox** | Executes Python securely using Pyodide |
+| **Swarm mode** | Enables multi-agent collaboration where child agents share conversation history |
+| **Smart tools selection** | Reduces token usage with many toolkits by loading schemas on demand |
+
+### Model selection
+
+In the embedded test chat (right panel), select an LLM model from the dropdown and configure its settings using the **Settings** icon (⚙):
+
+- **Reasoning level** (reasoning models like GPT-5.1): Low, Medium, or High
+- **Creativity** (standard models like GPT-4o): 1–5
+- **Max completion tokens**: auto (4096) or custom
+
+### Welcome message and conversation starters
+
+The **Welcome Message** is shown to users when they first open a chat with the agent. Use it to set expectations and guide usage.
+
+**Conversation Starters** appear as clickable buttons in the Chat interface. They pre-populate the input field with a prompt and immediately execute the agent. Examples:
+
+- "Review this code and suggest improvements."
+- "Generate test cases for the login feature."
+
+## Testing your agent
+
+The right panel of the agent configuration page contains a live test chat. Send messages, try conversation starters, and verify behavior without leaving the page.
+
+Use the controls in the test chat top bar:
+
+| Control | Description |
+|---------|-------------|
+| **Full-screen toggle** (⛶) | Expands the chat panel to full width, hiding the configuration panel |
+| **Clear chat** | Erases the current test conversation |
+| **View run history** (🕐) | Opens the Run History panel |
+
+## Agent versioning
+
+Elitea supports multiple versions of each agent so you can iterate safely.
+
+- **Save** creates or updates the `base` version (the always-editable working version)
+- **Save as version** creates a named snapshot — names must be 20 characters or fewer, using only alphanumeric characters, hyphens (`-`), or underscores (`_`). The name `base` is reserved.
+- **Publish** submits a draft version for moderator review; approved versions become publicly available in **Agents Studio**
+
+Use the **Version** dropdown to switch between versions. Versions are sorted: default first, then published (newest first), then drafts (newest first), then `base` at the bottom.
+
+<Info>
+Only the currently selected version is exported or forked. There is no option to export all versions at once.
+</Info>
+
+## Run history
+
+The **Run History** panel (clock icon in the test chat top bar) shows a complete audit trail of past agent executions. Each row displays the date, version used, and execution duration. Click a row to replay the conversation. From the row's three-dot menu you can share a direct link, delete the record, or restore the conversation into the test chat.
+
+## Exporting, importing, and forking
+
+**Export:** Open the three-dot menu (⋮) and select **Export**. Downloads a `.md` file, or a `.zip` if the agent has nested agent dependencies.
+
+**Import:** From the **Agents** dashboard, click **Import** and upload an `.md` or `.zip` file. The Import Wizard shows all entities to be imported before you confirm.
+
+**Fork:** Copies the selected version to another project within the same Elitea environment — no file download needed. Model settings are preserved if the target project has the same model available.
+
+<Note>
+After importing or forking, toolkits that require authentication need their credentials reconfigured manually in the target project.
+</Note>
+
+## Agents Studio
+
+**Agents Studio** is a shared library of community-published agents. Browse by category (Trending, Business Analysis, Development, Documentation, Test Management, and more), search by keyword, and start a conversation with any published agent instantly.
+
+To access Agents Studio, click the **Studio** icon in the left sidebar. Published agents are read-only — you can adjust the LLM model and variable values for your session, but you cannot change instructions, toolkits, or conversation starters.
+
+<Tip>
+If you want to build on a published agent, use it as inspiration and create your own version from the **Agents** menu.
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="Agents and pipelines how-tos" icon="robot" href="/how-tos/agents-and-pipelines">
+    Step-by-step guides for building, versioning, and managing agents.
+  </Card>
+  <Card title="Toolkits & Credentials" icon="toolbox" href="/features/toolkits-and-credentials">
+    Connect external services to give your agent capabilities.
+  </Card>
+</CardGroup>

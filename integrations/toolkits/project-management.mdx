@@ -1,0 +1,78 @@
+---
+title: "Project management"
+description: "Connect Elitea to Jira, Confluence, SharePoint, Azure DevOps, Rally, ServiceNow, and SalesForce."
+---
+
+Project management toolkits let Elitea agents create and update tickets, read documentation, manage wikis, and retrieve work items from your existing project management tools.
+
+## Jira
+
+The Jira toolkit connects to Jira Cloud or Jira Server/Data Center. Agents can create issues, update fields, add comments, search with JQL, and run sprint reports. Jira also supports indexing for semantic search over issues.
+
+### Setting up Jira
+
+<Steps>
+  <Step title="Generate a Jira API token">
+    Log in to Jira, go to **Account Settings → Security → API tokens**, and click **Create API token**. Copy the token.
+  </Step>
+  <Step title="Create a credential in Elitea">
+    Go to **Credentials → + Create**, select **Jira**, and enter your Jira URL, username (email), and API token.
+  </Step>
+  <Step title="Create a Jira toolkit">
+    Go to **Toolkits → + Create**, select **Jira**, set your Jira project key, and attach the credential.
+  </Step>
+</Steps>
+
+**Available Jira tools:** Create/update/search issues, add comments, manage sprints, run JQL queries, index issues for semantic search.
+
+## Confluence
+
+The Confluence toolkit accesses Confluence spaces, pages, and content. Agents can read pages, search by space key or label, create and update content, and index Confluence pages for semantic search.
+
+**Authentication:** Use a Confluence API token (same as Jira for cloud) or a server API token for self-hosted instances. Specify hosting type as **Cloud** or **Server**.
+
+**Available Confluence tools:** Read pages, search by space/label/query, create pages, update content, index pages.
+
+## SharePoint
+
+The SharePoint toolkit connects to Microsoft SharePoint Online. Agents can read files, lists, and pages, and index content for semantic search. Uses OAuth with a Microsoft Azure app registration (client ID + client secret).
+
+**Available SharePoint tools:** Read/list files and folders, read list items, index documents and pages.
+
+## Azure DevOps (ADO Wiki / Boards / Plans)
+
+A single toolkit covering three ADO feature areas:
+- **ADO Wiki**: Read and search Azure DevOps wiki pages; supports indexing
+- **ADO Boards**: Create and update work items, query boards
+- **ADO Plans**: Manage test plans and test cases
+
+**Authentication:** Use an Azure DevOps Personal Access Token with appropriate permissions for each area.
+
+## Rally
+
+The Rally toolkit connects to Broadcom Rally for Agile project management. Agents can create and query user stories, defects, iterations, and releases.
+
+**Authentication:** Use a Rally API key from your Rally account settings.
+
+## ServiceNow
+
+The ServiceNow toolkit lets agents create, update, and query ServiceNow records — including incidents, change requests, problems, and custom tables. Uses ServiceNow username and password authentication.
+
+## SalesForce
+
+The SalesForce toolkit connects to Salesforce CRM. Agents can query and update accounts, contacts, opportunities, cases, and custom objects using SOQL queries.
+
+**Authentication:** Use Salesforce OAuth credentials (client ID, client secret, username, password, security token).
+
+<Tip>
+  For Jira and Confluence, you can use the same API token for both if they share a cloud instance — create separate credentials pointing to each service.
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="Toolkit overview" icon="toolbox" href="/integrations/toolkits/overview">
+    See all available Elitea toolkits.
+  </Card>
+  <Card title="Indexing guide" icon="database" href="/how-tos/indexing">
+    Index Jira, Confluence, SharePoint, and ADO content.
+  </Card>
+</CardGroup>

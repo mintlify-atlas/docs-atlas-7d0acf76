@@ -1,0 +1,79 @@
+---
+title: "Server STDIO"
+description: "Set up Elitea as an MCP server for VS Code and other MCP clients."
+---
+
+The **Server STDIO** setup exposes your Elitea agents as MCP tools that VS Code (via GitHub Copilot) and other MCP-compatible clients can use. This lets you interact with Elitea agents directly from your IDE without switching windows.
+
+## Prerequisites
+
+- VS Code 1.99 or newer with GitHub Copilot installed
+- Python 3.8 or newer ([download](https://www.python.org/downloads/))
+- Your **Elitea Project ID** (Settings → AI Configuration → Project ID)
+- Your **Personal Access Token** (Settings → Personal Tokens)
+- Your **Elitea deployment URL** (e.g., `https://next.elitea.ai`)
+
+## Installation
+
+<Steps>
+  <Step title="Install pipx">
+    Open PowerShell (Windows) or Terminal (macOS/Linux) and run:
+
+    ```powershell
+    python -m pip install --user pipx
+    python -m pipx ensurepath
+    ```
+
+    Restart your terminal after running `ensurepath`.
+  </Step>
+  <Step title="Install alita-mcp">
+    ```powershell
+    pipx install alita-mcp
+    ```
+  </Step>
+  <Step title="Verify installation">
+    ```powershell
+    alita-mcp --version
+    ```
+    You should see the version number printed.
+  </Step>
+</Steps>
+
+## Configure VS Code
+
+Add the MCP server configuration to your VS Code `settings.json`:
+
+```json settings.json
+{
+  "github.copilot.chat.mcp.servers": {
+    "elitea": {
+      "command": "alita-mcp",
+      "args": ["run"],
+      "env": {
+        "ELITEA_URL": "https://next.elitea.ai",
+        "ELITEA_PROJECT_ID": "YOUR_PROJECT_ID",
+        "ELITEA_AUTH_TOKEN": "YOUR_PAT_TOKEN"
+      }
+    }
+  }
+}
+```
+
+Replace `YOUR_PROJECT_ID` and `YOUR_PAT_TOKEN` with your actual values from Elitea Settings.
+
+<Tip>
+  You can download a pre-filled `settings.json` from **Settings → Personal Tokens** — select your token, choose an integration option, and click the **Download VS Code Settings** icon.
+</Tip>
+
+## Using agents from VS Code
+
+Once configured, open VS Code's Copilot Chat and select the **Agent** mode. Your Elitea agents will appear as available tools. You can invoke them by name or let Copilot select the appropriate tool based on your request.
+
+<CardGroup cols={2}>
+  <Card title="Client STDIO" icon="terminal" href="/integrations/mcp/client-stdio">
+    Connect Elitea to a local MCP server you run on your machine.
+  </Card>
+  <Card title="Remote MCP" icon="cloud" href="/integrations/mcp/remote-mcp">
+    Connect to a hosted remote MCP server.
+  </Card>
+</CardGroup>

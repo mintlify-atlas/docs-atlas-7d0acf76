@@ -1,0 +1,113 @@
+---
+title: "Migration guide"
+description: "Upgrade instructions for major Elitea version changes."
+---
+
+This page covers breaking changes and required migration steps when upgrading Elitea.
+
+## Upgrading to v2.0.1
+
+### Pipeline node deprecations
+
+Several pipeline node types are deprecated in v2.0.0 B2 and will be removed in 2026. Existing pipelines continue to function, but you cannot add new instances of deprecated nodes.
+
+| Deprecated node | Replacement |
+|-----------------|-------------|
+| **Condition Node** | Router Node or Decision Node |
+| **Function Node** | Toolkit Node or MCP Node |
+| **Tool Node** | Toolkit Node or MCP Node |
+| **Loop Node** / **Loop for Tool Node** | Alternative pipeline design patterns |
+| **Pipeline Node** | Enhanced Agent Node |
+
+Deprecated nodes are marked with a warning icon and "Deprecated!" text in the pipeline flow editor.
+
+**Migration order (recommended):**
+1. Condition Nodes → Router/Decision Nodes
+2. Function/Tool Nodes → Toolkit/MCP Nodes
+3. Pipeline Nodes → Agent Nodes
+4. Loop Nodes → alternative patterns
+
+### OpenAPI toolkit: credential required
+
+Starting with v2.0.0 B2, all OpenAPI toolkits require an explicit credential — including public/anonymous APIs.
+
+<Steps>
+  <Step title="Open your OpenAPI toolkit">
+    Go to **Toolkits** and open each OpenAPI toolkit in your project.
+  </Step>
+  <Step title="Configure a credential">
+    In the toolkit configuration, open the **Credential** dropdown and select an existing credential, or create a new one. For public APIs with no authentication, select **Anonymous**.
+  </Step>
+  <Step title="Save the toolkit">
+    Click **Save**. The toolkit will not function until a credential is configured.
+  </Step>
+</Steps>
+
+<Warning>
+  Existing OpenAPI toolkits stop working after the v2.0.0 B2 upgrade until credentials are configured.
+</Warning>
+
+### Pipeline save button behavior
+
+Starting with v2.0.1, the **Save** button is active immediately when you open an existing pipeline. This is intentional — it lets you review platform updates (enhanced LLM Node, redesigned Decision Node, YAML changes, deprecated node warnings) and save at your own pace. After the first save, the button activates only when you make changes.
+
+**No immediate action required** — existing pipelines continue to function without saving.
+
+---
+
+## Upgrading to v2.0.0
+
+### LLM node updates in pipelines
+
+Existing pipelines using the old LLM node schema need to update their LLM node configurations to the new schema.
+
+<Steps>
+  <Step title="Open each affected pipeline">
+    Open the pipeline in the flow editor.
+  </Step>
+  <Step title="Update LLM nodes">
+    For each LLM node, click to open its configuration. Re-select the model and update any changed configuration fields.
+  </Step>
+  <Step title="Save and test">
+    Save the pipeline and run a test to confirm it works correctly.
+  </Step>
+</Steps>
+
+---
+
+## Upgrading to v1.7.0
+
+### Migrating datasources to indexing
+
+The legacy **Datasources/Datasets** feature (available in the Nexus environment) is replaced by the new **Indexing** system in the Next environment.
+
+<Steps>
+  <Step title="Identify your existing datasources">
+    In the Nexus environment, note the source type, scope, and configuration of each datasource you want to migrate.
+  </Step>
+  <Step title="Create credentials for each source">
+    In the Next environment, create a Credential for each external service (Confluence, GitHub, Jira, etc.).
+  </Step>
+  <Step title="Create toolkits and configure indexes">
+    Create a toolkit for each source type. In the toolkit's **Indexes** tab, create an index matching the scope of your old datasource.
+  </Step>
+  <Step title="Run the index">
+    Click **Index Data** to populate the new index. Verify results with a test search.
+  </Step>
+  <Step title="Update agents">
+    Update any agents that referenced old datasources to use the new toolkit's search tools instead.
+  </Step>
+</Steps>
+
+<Note>
+  Legacy datasources remain accessible in the Nexus environment for reference. New datasources are not supported in Nexus — use the Next environment and Indexing for all new work.
+</Note>
+
+<CardGroup cols={2}>
+  <Card title="Current release notes" icon="newspaper" href="/release-notes/current">
+    What's new in version 2.0.1.
+  </Card>
+  <Card title="Indexing setup guide" icon="database" href="/how-tos/indexing">
+    How to create and manage semantic indexes.
+  </Card>
+</CardGroup>

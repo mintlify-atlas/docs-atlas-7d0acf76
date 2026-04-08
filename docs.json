@@ -1,122 +1,127 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "Elitea",
+  "theme": "palm",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#41c6e9",
+    "light": "#b46dbb",
+    "dark": "#1d2438"
   },
-  "favicon": "/favicon.svg",
+  "favicon": "https://media.brand.dev/eb9cf7fb-1e52-4b17-b0ae-7a6127a533d8.png",
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/EliteaAI/elitea.github.io"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/EliteaAI/elitea.github.io"
+    }
+  },
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
+        "tab": "Documentation",
         "groups": [
           {
-            "group": "Getting started",
+            "group": "Get Started",
             "pages": [
-              "index",
-              "quickstart",
-              "development"
+              "introduction",
+              "getting-started/quickstart",
+              "getting-started/key-concepts",
+              "getting-started/system-health-checklist"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Core Features",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
+              "features/chat",
+              "features/agents",
+              "features/pipelines",
+              "features/toolkits-and-credentials",
+              "features/artifacts",
+              "features/indexing",
+              "features/mcps"
             ]
           },
           {
-            "group": "Writing content",
+            "group": "How-To Guides",
             "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
+              "how-tos/using-chat",
+              "how-tos/agents-and-pipelines",
+              "how-tos/credentials-and-toolkits",
+              "how-tos/indexing",
+              "how-tos/entity-management"
             ]
           },
           {
-            "group": "AI tools",
+            "group": "Platform Settings",
             "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "platform/settings-overview",
+              "platform/ai-configuration",
+              "platform/users-and-access",
+              "platform/personal-tokens-and-secrets"
+            ]
+          },
+          {
+            "group": "Support",
+            "pages": [
+              "support/faqs",
+              "support/troubleshooting",
+              "support/contact"
             ]
           }
         ]
       },
       {
-        "tab": "API reference",
+        "tab": "Integrations",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "MCP Servers",
             "pages": [
-              "api-reference/introduction"
+              "integrations/mcp/overview",
+              "integrations/mcp/server-stdio",
+              "integrations/mcp/client-stdio",
+              "integrations/mcp/remote-mcp",
+              "integrations/mcp/server-sse"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "Toolkits",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "integrations/toolkits/overview",
+              "integrations/toolkits/development-tools",
+              "integrations/toolkits/project-management",
+              "integrations/toolkits/testing-tools",
+              "integrations/toolkits/productivity-tools"
+            ]
+          },
+          {
+            "group": "Extensions & Third-Party",
+            "pages": [
+              "integrations/extensions/elitea-code",
+              "integrations/extensions/elitea-code-chat",
+              "integrations/third-party/api-usage",
+              "integrations/third-party/power-automate",
+              "integrations/third-party/langfuse"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Release Notes",
+        "groups": [
+          {
+            "group": "Release Notes",
+            "pages": [
+              "release-notes/current",
+              "release-notes/archive",
+              "release-notes/migration-guide"
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
+    ]
   }
 }

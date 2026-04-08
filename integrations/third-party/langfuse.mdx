@@ -1,0 +1,84 @@
+---
+title: "Langfuse"
+description: "Monitor and trace Elitea LLM interactions with Langfuse observability."
+---
+
+[Langfuse](https://langfuse.com) is an observability platform for LLM applications. Integrating Langfuse with Elitea lets you trace all AI interactions, monitor token usage and latency, debug issues, and evaluate model performance.
+
+## What you can track
+
+- All LLM API calls, prompts, and responses from agents and pipelines
+- Token consumption and estimated costs per request
+- Response latency and throughput
+- Agent and pipeline execution traces
+- Custom evaluation scores and feedback
+
+## Prerequisites
+
+- A Langfuse account ([sign up at Langfuse Cloud](https://cloud.langfuse.com)) or a self-hosted Langfuse instance
+- Langfuse API keys: **Public Key** and **Secret Key**
+
+## Getting Langfuse API keys
+
+<Steps>
+  <Step title="Log in to Langfuse">
+    Go to [cloud.langfuse.com](https://cloud.langfuse.com) and log in or create an account.
+  </Step>
+  <Step title="Create or select a project">
+    Create a new project (e.g., "Elitea Production") or select an existing one.
+  </Step>
+  <Step title="Generate API keys">
+    In the project dashboard, go to **Settings → API Keys** and click **Create new API keys**. Copy both the **Public Key** and **Secret Key**.
+  </Step>
+</Steps>
+
+## Configuring Langfuse in Elitea
+
+Add your Langfuse credentials as project-level secrets in Elitea:
+
+<Steps>
+  <Step title="Open project secrets">
+    Go to **Settings → Secrets** in Elitea.
+  </Step>
+  <Step title="Add the public key">
+    Click **+** and create a secret with:
+    - **Name**: `LANGFUSE_PUBLIC_KEY`
+    - **Value**: your Langfuse Public Key
+  </Step>
+  <Step title="Add the secret key">
+    Create another secret with:
+    - **Name**: `LANGFUSE_SECRET_KEY`
+    - **Value**: your Langfuse Secret Key
+  </Step>
+  <Step title="Add the host (if self-hosted)">
+    If using a self-hosted Langfuse instance, also create:
+    - **Name**: `LANGFUSE_HOST`
+    - **Value**: your Langfuse instance URL (e.g., `https://langfuse.yourcompany.com`)
+    
+    Skip this step if using Langfuse Cloud.
+  </Step>
+</Steps>
+
+Once configured, Elitea automatically sends traces to Langfuse for all LLM interactions in the project.
+
+## Viewing traces in Langfuse
+
+After enabling the integration, traces appear in your Langfuse project dashboard within seconds of each request. You can:
+
+- Filter traces by agent, pipeline, model, or time range
+- Drill into individual traces to see the full prompt and response
+- View token counts and latency for each step
+- Add evaluation scores to rate response quality
+
+<Note>
+  Traces are sent per project. If you work across multiple Elitea projects, configure Langfuse secrets in each project separately.
+</Note>
+
+<CardGroup cols={2}>
+  <Card title="Platform settings" icon="gear" href="/platform/personal-tokens-and-secrets">
+    Manage project-level secrets.
+  </Card>
+  <Card title="API integration guide" icon="code" href="/integrations/third-party/api-usage">
+    Connect external systems to Elitea.
+  </Card>
+</CardGroup>

@@ -1,0 +1,68 @@
+---
+title: "Remote MCP"
+description: "Connect Elitea to hosted MCP servers over HTTP/HTTPS for team-wide tool access."
+---
+
+**Remote MCP servers** are services that implement the Model Context Protocol over HTTP/HTTPS. Unlike local STDIO servers, remote MCPs run on shared infrastructure and can be accessed by multiple Elitea users and projects simultaneously.
+
+## When to use Remote MCP
+
+| Use case | Recommended type |
+|----------|-----------------|
+| Cloud-based integrations (GitHub, Figma, Atlassian) | Remote MCP |
+| Team-wide shared tools | Remote MCP |
+| Local tools or development utilities | Client STDIO |
+| VS Code / IDE integration | Server STDIO |
+
+## Key differences: Remote vs STDIO
+
+| Aspect | Remote MCP | STDIO MCP |
+|--------|-----------|-----------|
+| **Connection** | HTTP/HTTPS over network | Local process |
+| **Authentication** | Bearer tokens, OAuth 2.0 | Environment variables |
+| **Setup** | No local installation | Requires local dependencies |
+| **Sharing** | Multi-user, multi-project | Single user/machine |
+| **Latency** | Network-dependent | Minimal |
+
+## Adding a Remote MCP in Elitea
+
+<Steps>
+  <Step title="Navigate to MCPs">
+    Click **MCPs** in the left sidebar, then click **+ Create**.
+  </Step>
+  <Step title="Select Remote as the type">
+    Choose **Remote MCP** from the type options.
+  </Step>
+  <Step title="Enter the server URL">
+    Enter the full HTTPS URL of your remote MCP server (e.g., `https://mcp.yourcompany.com/api/tools`).
+  </Step>
+  <Step title="Configure authentication">
+    Select the authentication method your server requires:
+    - **Bearer Token**: Paste your token directly or reference a project secret
+    - **OAuth 2.0**: Configure the OAuth flow with your client ID and secret
+  </Step>
+  <Step title="Test and save">
+    Click **Test Connection** to verify connectivity. A green status confirms the server is reachable. Click **Save**.
+  </Step>
+</Steps>
+
+## Using remote MCP tools
+
+After adding a remote MCP, it appears as an available participant in Chat and as a toolkit option in agent and pipeline configuration. Add it to a conversation using the `#` shortcut or via the Participants panel.
+
+<Note>
+  Remote MCP servers must be accessible from the Elitea server's network. If your MCP is hosted internally, ensure the Elitea instance can reach it (firewall rules, VPN, etc.).
+</Note>
+
+## Server-Sent Events (SSE) support
+
+Elitea also supports MCP servers using Server-Sent Events (SSE) transport, which enables streaming responses. SSE remote MCPs are configured the same way as standard remote MCPs — select the appropriate transport type during setup.
+
+<CardGroup cols={2}>
+  <Card title="Server STDIO" icon="server" href="/integrations/mcp/server-stdio">
+    Expose Elitea agents as MCP tools for VS Code.
+  </Card>
+  <Card title="Client STDIO" icon="terminal" href="/integrations/mcp/client-stdio">
+    Connect Elitea to local MCP servers.
+  </Card>
+</CardGroup>

@@ -1,0 +1,106 @@
+---
+title: "Artifacts"
+description: "Shared file storage across agents and pipelines in Elitea"
+---
+
+**Artifacts** are Elitea's built-in file storage system. They provide project-scoped buckets where agents and pipelines can write, read, and share files during workflow execution. Artifacts are the standard way to persist data between agent runs — for example, saving a generated report, passing a CSV file from one agent to another, or storing code output for later retrieval.
+
+Artifacts are managed through the **Artifacts** menu (for direct file management) and the **Artifact Toolkit** (for programmatic access in agents and pipelines).
+
+## Key concepts
+
+- **Buckets** — named containers that hold files. Each bucket has a configurable **retention policy** (default: 1 year). Files are permanently deleted when the retention period expires.
+- **Files** — all file types are supported. Files can be organized in up to 10 levels of nested folders.
+- **Artifact Toolkit** — the toolkit integration that agents and pipelines use to read, write, list, and delete artifact files during workflow execution.
+
+<Warning>
+Deleting a bucket permanently removes all files within it. Files deleted by an expired retention policy also cannot be recovered. Set retention periods carefully.
+</Warning>
+
+## Navigating the Artifacts menu
+
+The **Artifacts** menu is accessible from the left sidebar. The interface has two main areas:
+
+- **Buckets sidebar** (left) — lists all buckets for the current project in a collapsible tree view. Expanding a bucket shows its folder and file structure.
+- **File table** (right) — displays files and folders for the selected bucket or folder, with support for search, pagination, sorting, and batch operations.
+
+## Creating a bucket
+
+<Steps>
+  <Step title="Click + Create Bucket">
+    At the top of the buckets sidebar, click the **+ Create Bucket** button.
+  </Step>
+  <Step title="Enter a name">
+    Names must start with a letter, contain only letters, numbers, and hyphens, and be no longer than 56 characters.
+  </Step>
+  <Step title="Set a retention policy">
+    Choose a period type (Days, Weeks, Months, or Years) and enter a value. The minimum is 1.
+  </Step>
+  <Step title="Save">
+    Click **Save**. The new bucket appears in the sidebar.
+  </Step>
+</Steps>
+
+## Uploading files
+
+There are three ways to upload files to a bucket:
+
+1. **Drag and drop** — drag files from your file explorer and drop them directly into the file table
+2. **Upload button** — click the cloud upload icon in the file table toolbar
+3. **Bucket context menu** — click the three-dot icon next to a bucket and select **Upload files**
+
+After selecting files, an **Upload Path** dialog lets you specify a folder path within the bucket. Leave it empty to upload to the root.
+
+All file types are supported, and you can upload multiple files at once.
+
+## Viewing and managing files
+
+From the file table, you can:
+
+- **Preview** a file by clicking the view icon (eye symbol) — opens in Canvas Mode with syntax highlighting, table view for CSV, rendered Markdown, diagram preview for Mermaid files, or WYSIWYG editing for DOCX files
+- **Edit** a file directly in Canvas Mode (code, text, CSV, Markdown, Mermaid, DOCX)
+- **Download** individual files or select multiple and download as a ZIP archive
+- **Delete** individual files or select multiple for batch deletion
+- **Sort** by name, type, size, or last updated
+- **Search** by filename using the search bar in the toolbar
+
+<Note>
+File preview and editing is available for files under 2MB. Files over this limit show a download option instead. Canvas editing is single-user — the last save wins. Coordinate with teammates to avoid conflicts.
+</Note>
+
+## Using artifacts in agents and pipelines
+
+Agents and pipelines interact with artifact storage using the **Artifact Toolkit**. Once added to an agent, the toolkit enables reading and writing files as part of any workflow.
+
+**Setting up the Artifact Toolkit:**
+
+<Steps>
+  <Step title="Open the agent or pipeline configuration">
+    Navigate to **Agents** or **Pipelines** and open the entity you want to configure.
+  </Step>
+  <Step title="Add the toolkit">
+    In the **TOOLKITS** section, click **+Toolkit**, search for **Artifact**, and select it.
+  </Step>
+  <Step title="Configure and select tools">
+    Set the bucket name and enable the tools you need: write file, read file, list files, delete file.
+  </Step>
+  <Step title="Save">
+    Save the agent or pipeline configuration.
+  </Step>
+</Steps>
+
+### Attachments in Chat
+
+When you attach a file to a conversation in **Chat**, it is automatically uploaded to the default `attachments` artifact bucket — no manual Artifact Toolkit configuration needed. The `attachments` bucket is created automatically with a 30-day retention policy.
+
+- **Image files** are sent directly to the LLM for vision analysis
+- **Non-image files** are indexed into a vector database for semantic search and retrieval
+
+<CardGroup cols={2}>
+  <Card title="Toolkits & Credentials" icon="toolbox" href="/features/toolkits-and-credentials">
+    Configure the Artifact Toolkit to use artifacts in agents and pipelines.
+  </Card>
+  <Card title="Indexing" icon="magnifying-glass" href="/features/indexing">
+    Index artifact files to enable semantic search across your stored content.
+  </Card>
+</CardGroup>

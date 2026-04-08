@@ -1,0 +1,74 @@
+---
+title: "Release notes archive"
+description: "Historical release notes for all previous versions of Elitea."
+---
+
+Previous versions of Elitea are documented below in reverse chronological order.
+
+<AccordionGroup>
+  <Accordion title="Version 2.0.0 — February 19, 2026">
+    **New features:**
+    - **Default version for agents & pipelines**: Set any version as the default. New agents and pipelines start with a `base` version set as default automatically.
+    - **Execution history for agents & pipelines**: View detailed history of past runs, including inputs, outputs, and status for each execution.
+    - **Pipeline node redesign**: Redesigned node types with clearer categorization into Interaction, Execution, Control Flow, and Utility nodes.
+    - **Expanded MCP capabilities**: New MCP server types and improved tool discovery.
+    - **Canvas entity creation**: Create agents, pipelines, toolkits, and MCPs directly from the Chat canvas.
+
+    **Changed features:**
+    - The "latest" version naming is now **base** across all agents and pipelines.
+    - Pipeline flow editor improvements for clearer node connections and visual layout.
+  </Accordion>
+
+  <Accordion title="Version 2.0.0 B2 — January 2026">
+    **New features:**
+    - Pipeline condition node redesign with simplified configuration
+    - Loop node improvements for better iteration control
+    - Tool node migration to updated schema
+    - OpenAPI toolkit schema updates
+
+    **Migration required:** See the [migration guide](/release-notes/migration-guide) for pipeline node migration steps.
+  </Accordion>
+
+  <Accordion title="Version 2.0.0 Beta — December 2025">
+    **New features:**
+    - Initial release of the redesigned pipeline canvas
+    - LLM node configuration updates
+    - Context management (Context Budget widget)
+    - Improved agent versioning UI
+
+    **Migration required:** Update LLM nodes in existing pipelines. See the [migration guide](/release-notes/migration-guide).
+  </Accordion>
+
+  <Accordion title="Version 1.7.1 — November 2025">
+    **New features:**
+    - Indexing Tab interface in toolkit configuration
+    - Schedule indexing for automatic content updates
+    - Vector search parameter configuration
+    - ADO Wiki indexing support
+
+    **Changed:** Datasources/Datasets feature replaced by Indexing. Legacy datasources remain in Nexus environment for reference.
+  </Accordion>
+
+  <Accordion title="Version 1.7.0 — October 2025">
+    **New features:**
+    - Indexing feature released (replaces legacy Datasources)
+    - Support for GitHub, GitLab, Confluence, Jira, SharePoint, Figma indexing
+    - PgVector integration for semantic search
+    - Embedding model configuration in AI Settings
+
+    **Migration required:** Migrate datasources to the new indexing system. See the [migration guide](/release-notes/migration-guide).
+  </Accordion>
+
+  <Accordion title="Version 1.6.0 and earlier">
+    Earlier releases included foundational features: agents, pipelines, toolkits, credentials, basic chat functionality, and the initial MCP support. Refer to the full version history in the [GitHub repository](https://github.com/EliteaAI/elitea.github.io).
+  </Accordion>
+</AccordionGroup>
+
+<CardGroup cols={2}>
+  <Card title="Current release notes" icon="newspaper" href="/release-notes/current">
+    What's new in version 2.0.1.
+  </Card>
+  <Card title="Migration guide" icon="arrow-up-right-dots" href="/release-notes/migration-guide">
+    Upgrade and migration instructions.
+  </Card>
+</CardGroup>

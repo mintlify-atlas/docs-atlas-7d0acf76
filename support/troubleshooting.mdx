@@ -1,0 +1,92 @@
+---
+title: "Troubleshooting"
+description: "Solutions to common errors and issues in Elitea."
+---
+
+This page covers common errors, their causes, and solutions. When reading error messages, focus on the end of the message — that's where the primary error is usually displayed.
+
+<Tip>
+  For pipeline errors, the message often specifies the node name (e.g., "During task with name 'Agent3'"). Run the pipeline in the configuration tab to see nodes highlighted during execution, and use **Run details** to inspect state variable values.
+</Tip>
+
+<AccordionGroup>
+  <Accordion title="Agent stops without an answer or gives a truncated response">
+    **Cause:** The LLM has reached its maximum completion token limit.
+
+    **Solution:** Open your agent configuration and increase the **Max Completion Tokens** value. If you're using nested agents, check their token limits too — a nested agent hitting its limit can cause partial output in the thinking steps.
+  </Accordion>
+
+  <Accordion title="Pipeline error: 'Entry point is not defined'">
+    **Error:** `ToolException: Entry point is not defined in the schema. Please define 'entry_point' in the schema.`
+
+    **Cause:** Pipelines require a manually defined entry point node.
+
+    **Solution:**
+    1. Open the pipeline in the flow editor.
+    2. Click the **...** (three dots) on the node where the pipeline should start.
+    3. Select **Entry Point**.
+    4. Save and re-run the pipeline.
+  </Accordion>
+
+  <Accordion title="Pipeline error: 'Empty task field'">
+    **Cause:** An agent or LLM node has an empty task/prompt field.
+
+    **Solution:** Open the pipeline in the flow editor and check each node's configuration. Ensure all agent nodes have a task or instructions field populated.
+  </Accordion>
+
+  <Accordion title="Context Budget widget is not visible">
+    **Cause:** The `context_manager` project secret is missing or incorrect.
+
+    **Solution:**
+    1. Go to **Settings → Secrets**.
+    2. Create a secret with **Name**: `context_manager` and **Value**: `true` (exact values, case-sensitive).
+    3. Refresh the page.
+  </Accordion>
+
+  <Accordion title="Toolkit connection fails or returns auth errors">
+    **Cause:** The credential attached to the toolkit is incorrect, expired, or lacks the required permissions.
+
+    **Solution:**
+    1. Go to **Credentials** and find the credential used by the toolkit.
+    2. Verify the token/API key is still valid in the external system.
+    3. Check that the credential has the required scopes/permissions (e.g., GitHub token needs `repo` scope for repository access).
+    4. If the credential is expired, create a new one and attach it to the toolkit.
+  </Accordion>
+
+  <Accordion title="Indexing fails or shows an error status">
+    **Cause:** Common causes include missing PgVector configuration, invalid credentials, or the source content not being accessible.
+
+    **Solution:**
+    1. Verify your toolkit credential has read access to the source (e.g., Confluence space, GitHub repo).
+    2. Check that a PgVector configuration is selected in **Settings → AI Configuration**.
+    3. Ensure an embedding model is configured.
+    4. Check the index error details by clicking the failed index in the **Indexes** tab.
+  </Accordion>
+
+  <Accordion title="MCP server tools not appearing in Chat">
+    **Cause:** The MCP server may not be running, or the connection configuration is incorrect.
+
+    **Solution:**
+    1. Ensure your local MCP server process is running before starting a conversation.
+    2. Check the MCP configuration in **MCPs** → verify the server URL, port, and connection parameters.
+    3. Check the connection status indicator — a red status means the server is unreachable.
+  </Accordion>
+
+  <Accordion title="File attachments are not working in Chat">
+    **Cause:** No Artifact Toolkit is configured for attachment storage.
+
+    **Solution:**
+    1. Click the paperclip icon in the message toolbar.
+    2. If prompted, select an existing Artifact Toolkit or create a new one.
+    3. Once configured, attachments will be stored in that toolkit's bucket.
+  </Accordion>
+</AccordionGroup>
+
+<CardGroup cols={2}>
+  <Card title="System health check" icon="heart-pulse" href="/getting-started/system-health-checklist">
+    Run through the quick health checklist to verify your setup.
+  </Card>
+  <Card title="Contact support" icon="envelope" href="/support/contact">
+    Get help from the Elitea support team.
+  </Card>
+</CardGroup>

@@ -1,0 +1,74 @@
+---
+title: "AI configuration"
+description: "Configure LLM models, embedding models, vector storage, and image generation for your Elitea project."
+---
+
+The **AI Configuration** section in Settings lets you manage all AI service integrations for your project — language models, embedding models, vector storage for indexing, and image generation.
+
+<Note>
+  AI configuration is project-specific. Select the correct project from the Project Selector before opening Settings.
+</Note>
+
+## Accessing AI Configuration
+
+1. Click **Settings** in the left sidebar.
+2. Select **AI Configuration** from the vertical navigation drawer.
+
+The page has two tabs:
+- **AI Configuration** — manage integrations and view server configuration
+- **OpenAI Template** — copy code snippets and configuration templates for API integrations
+
+## Server configuration
+
+At the top of the AI Configuration tab, you'll find your project's connection details. Click any field to copy it to your clipboard.
+
+| Field | Description |
+|-------|-------------|
+| **OpenAI-BaseURL** | API endpoint for OpenAI-compatible clients (`{server_url}/llm/v2`) |
+| **OpenAI-Project** | Project identifier for OpenAI API compatibility |
+| **Server URL** | Base URL of your Elitea instance |
+| **Project ID** | Unique identifier for the current project |
+
+<Tip>
+  Use **Copy All** (the copy icon in the top-right) to copy all configuration details at once — useful when setting up IDE extensions or API integrations.
+</Tip>
+
+## LLM models
+
+The **LLM Models** section shows all configured language model providers. Click **+** to add a new model integration.
+
+Each model can be assigned a tier that determines when it's used:
+
+| Tier | Purpose | Examples |
+|------|---------|---------|
+| **Default** | General-purpose tasks across agents and pipelines | GPT-4o, Claude Sonnet |
+| **High-tier** | Complex reasoning, multi-step workflows | Claude Opus, GPT-5, Gemini Pro |
+| **Low-tier** | Fast, cost-efficient routine tasks | GPT-4o-mini, Gemini Flash, Claude Haiku |
+
+## Embedding models
+
+Embedding models convert text into vector representations used by the **Indexing** feature for semantic search. Select an embedding model when configuring a toolkit index.
+
+Common options: `text-embedding-3-small`, `text-embedding-3-large`, `text-embedding-ada-002`.
+
+## Vector storage (PgVector)
+
+Indexed data is stored in a PgVector database. Both private and team projects have a shared PgVector configuration available by default.
+
+To add a custom PgVector configuration:
+1. In the **Vector Storage** section, click **New private pgvector credentials** or **New project pgvector credentials**.
+2. Enter a **Display Name** and your **Connection String**.
+3. Save and click the **Refresh** icon to make it available in the indexing dropdown.
+
+## Image generation
+
+Configure image generation models (e.g., DALL-E 3, Stable Diffusion) to enable the **Image Generator** internal tool in Chat and agents.
+
+<CardGroup cols={2}>
+  <Card title="Indexing" icon="database" href="/features/indexing">
+    Learn how indexing uses vector storage and embedding models.
+  </Card>
+  <Card title="Personal tokens & secrets" icon="key" href="/platform/personal-tokens-and-secrets">
+    Create API tokens and manage project secrets.
+  </Card>
+</CardGroup>

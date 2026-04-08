@@ -1,0 +1,264 @@
+---
+title: "Using Chat"
+description: "How to use the Elitea chat interface effectively"
+---
+
+Elitea Chat centralizes your interactions with models, agents, pipelines, toolkits, and MCPs in a single conversational interface. Conversations maintain context within a session and are securely stored on the server, accessible from any device.
+
+<CardGroup cols={2}>
+  <Card title="Chat overview" icon="message" href="/features/chat">
+    Learn about all chat features
+  </Card>
+  <Card title="Quickstart" icon="rocket" href="/getting-started/quickstart">
+    Get up and running quickly
+  </Card>
+</CardGroup>
+
+## Starting a conversation
+
+<Steps>
+  <Step title="Open Chat">
+    In the left sidebar, click **Chat**, then click **+ Create**.
+  </Step>
+  <Step title="Choose a model or participant">
+    - **Select a model**: Use the model selector dropdown to choose an LLM (e.g., GPT-4o, Claude).
+    - **Add a participant**: Type `#` in the message box to search and select an Agent, Pipeline, Toolkit, or MCP. Selected participants appear as chips above the input box.
+  </Step>
+  <Step title="Send your first message">
+    Type your message and press **Enter** or click the **Send** icon. The conversation name is auto-generated from your message content.
+  </Step>
+</Steps>
+
+<Tip>
+  You can create new agents, pipelines, toolkits, or MCPs directly from the chat interface using the **Canvas** editor — no need to navigate away.
+</Tip>
+
+## Selecting and configuring models
+
+Click the **model selector dropdown** at the top of the chat area to switch between available LLMs. Click the **Settings** (⚙️) icon next to the model selector to fine-tune response generation.
+
+**For reasoning models** (e.g., GPT-5.1):
+
+| Level | Description |
+|-------|-------------|
+| **Low** | Fast, surface-level reasoning with concise answers |
+| **Medium** | Balanced reasoning with moderate multi-step thinking (default) |
+| **High** | Deep, thorough step-by-step analysis (may be slower) |
+
+**For standard models** (e.g., GPT-4o):
+
+| Level | Description |
+|-------|-------------|
+| **1** | Highly focused, deterministic outputs |
+| **3** | Balanced between focus and creativity (default) |
+| **5** | Maximum creativity and diversity |
+
+**Max completion tokens** limits response length. Use **Auto** (4096 tokens) for most cases, or set a **Custom** value.
+
+## Adding participants
+
+Participants are the agents, pipelines, toolkits, MCPs, and users you interact with in a conversation.
+
+**Method 1 — Using the Participants panel:**
+
+In the **Participants** section on the right, click the **+** icon next to the desired category (agents, pipelines, toolkits, MCPs, Users).
+
+**Method 2 — Using the `#` shortcut (recommended):**
+
+<Steps>
+  <Step title="Trigger the search">
+    Type `#` in the message input box to open the participant search dropdown.
+  </Step>
+  <Step title="Filter and select">
+    Continue typing to filter by name (e.g., `#Jira` shows all Jira-related participants). Click a result to add it as a chip.
+  </Step>
+  <Step title="Send your message">
+    Type your message and click **Send**. The active participant processes your input.
+  </Step>
+</Steps>
+
+<Note>
+  Users (team members) can only be added to conversations in team projects. MCP servers must be running before they can be added as participants.
+</Note>
+
+## Using internal tools
+
+Internal tools provide built-in capabilities without requiring external integrations. Enable them from the **Internal Tools** icon in the chat input toolbar.
+
+<CardGroup cols={3}>
+  <Card title="Python sandbox" icon="python" href="/features/chat">
+    Execute Python code securely using Pyodide (WebAssembly). Supports numpy, pandas, matplotlib, and persistent state within a conversation.
+  </Card>
+  <Card title="Planner" icon="list-check" href="/features/chat">
+    Break down complex requests into tasks with priorities (High/Medium/Low) and statuses (Pending, In Progress, Completed).
+  </Card>
+  <Card title="Data analysis" icon="chart-bar" href="/features/chat">
+    Run Pandas-based analysis on uploaded CSV/Excel files using natural language. Generates charts with downloadable results.
+  </Card>
+</CardGroup>
+
+### Enabling internal tools in a conversation
+
+<Steps>
+  <Step title="Open internal tools">
+    Click the **Internal Tools** icon in the chat input toolbar (next to the attachment button).
+  </Step>
+  <Step title="Toggle the tool">
+    Find the tool you want to enable and click its toggle switch.
+  </Step>
+  <Step title="Confirm">
+    A notification confirms: "Internal tools configuration updated." Click outside the popup to close it.
+  </Step>
+</Steps>
+
+You can also enable internal tools as defaults on an agent: go to **Agents** → select the agent → **Configuration** tab → **TOOLKITS** section → toggle **Python sandbox**, **Planner**, or **Data Analysis** → **Save**.
+
+## Attaching files and images
+
+Elitea integrates file attachments with the Artifact Toolkit. Files are stored in Artifact buckets with a 30-day default retention policy.
+
+<Steps>
+  <Step title="Enable attachments">
+    Click the **paperclip** icon in the message input area. If not yet configured, the **Attachment settings** popup appears — select an existing Artifact Toolkit or create a new one.
+  </Step>
+  <Step title="Attach files">
+    Attach images by clicking the paperclip, dragging and dropping files onto the input, or pasting from clipboard (Ctrl+V / Cmd+V).
+  </Step>
+  <Step title="Send with a prompt">
+    Add a text prompt (required) and click **Send**.
+  </Step>
+</Steps>
+
+**Supported formats:** JPEG, JPG, PNG, GIF (first frame), WebP. Up to 10 images per message. Size limits vary by model (Anthropic: 5 MB, OpenAI: 20 MB per image).
+
+## Canvas for editing AI-generated content
+
+Canvas is a built-in editor that activates automatically when Elitea generates code, tables, or Mermaid diagrams. It lets you edit and export content without leaving the conversation.
+
+| Content type | Features | Export formats |
+|---|---|---|
+| **Code blocks** | Syntax highlighting, find/replace, code folding | `.py`, `.js`, `.java`, and others |
+| **Tables** | Add/remove rows and columns, sort, filter | XLSX, Markdown |
+| **Mermaid diagrams** | Live preview, syntax highlighting | PNG, JPG, SVG |
+| **DOCX files** | WYSIWYG editing, formatting toolbar | `.docx` (via Artifacts) |
+
+### Using Canvas
+
+<Steps>
+  <Step title="Generate content">
+    Ask Elitea to produce code, a table, or a Mermaid diagram. For example: "Create a Markdown table with test cases for user registration."
+  </Step>
+  <Step title="Open the editor">
+    Click the **pencil icon** (✏️) in the top-right corner of the generated content block.
+  </Step>
+  <Step title="Edit the content">
+    Make your changes using the editor tools: **Copy**, **Undo/Redo**, **Save**, and **Export**.
+  </Step>
+  <Step title="Save or export">
+    Click **Save** to preserve changes in the conversation, or **Export** to download the file.
+  </Step>
+</Steps>
+
+<Note>
+  The Canvas pencil icon does not appear for DOCX files in chat. Open DOCX files via the **View/Edit file icon** in Artifacts or chat attachments instead.
+</Note>
+
+<Tip>
+  If the pencil icon does not appear, ensure the AI generated properly formatted content (a code block, Markdown table, or Mermaid diagram). Re-phrase your prompt to be more specific if needed.
+</Tip>
+
+## Context management
+
+Context management controls how conversation history is handled to stay within model token limits. It requires a project-level secret to activate.
+
+### Enabling context management
+
+<Steps>
+  <Step title="Open project secrets">
+    Navigate to **Settings** → **Secrets** and click the **+** button.
+  </Step>
+  <Step title="Create the secret">
+    Set **Name** to `context_manager` and **Value** to `true`, then click **✔** to save.
+  </Step>
+  <Step title="Verify the widget">
+    The **Context Budget** widget appears in the right panel of any chat or agent/pipeline view after the first message is sent.
+  </Step>
+</Steps>
+
+### Understanding the Context Budget widget
+
+The widget has three views:
+
+- **Collapsed**: A simple color-coded line (green = normal, orange = high usage).
+- **Compact**: Shows token usage percentage, message count, summary count, and an edit button.
+- **Expanded**: Full configuration across three sections — **Context Strategy & Token Management**, **Summarization**, and **User Instructions**.
+
+**Key configuration parameters:**
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| **Max context tokens** | 64,000 | Upper token limit before pruning or summarization |
+| **Preserve recent messages** | 5 | Messages always kept in context, never pruned |
+| **Enable automatic summarization** | On | Compresses older messages when the limit is approached |
+| **Target summary tokens** | 4,096 | Maximum length for generated summaries (must be less than max context tokens) |
+
+<Warning>
+  When the model reaches its output token limit mid-response, a **Continue** button appears in the chat. Click it to receive the rest of the response.
+</Warning>
+
+## Sensitive action authorization
+
+The sensitive action authorization guardrail is a server-side control configured by your Elitea administrator. When an agent attempts to invoke a designated sensitive tool (such as deleting a repository or dropping a database table), the conversation pauses and displays an authorization dialog.
+
+### Responding to an authorization dialog
+
+<Steps>
+  <Step title="Review the action">
+    Read the action label (formatted as `toolkit_name.tool_name`, e.g., `github.delete_repo`) and expand the **Parameters** panel to verify the exact arguments.
+  </Step>
+  <Step title="Make your decision">
+    - Click **Authorize** to allow the tool to run as planned.
+    - Click **Block** to cancel the action. The agent is notified that the tool was skipped.
+  </Step>
+  <Step title="Resume the conversation">
+    The conversation resumes automatically after your decision.
+  </Step>
+</Steps>
+
+<Note>
+  Security-sensitive parameter fields (passwords, tokens, API keys, secrets) are automatically masked as `***` in the parameters panel.
+</Note>
+
+<Tip>
+  If an agent calls the same sensitive tool multiple times in one execution cycle, only the **first call** raises the authorization dialog. Subsequent calls to the same tool in the same batch are auto-approved — you will not see repeated dialogs for the same action within a single session.
+</Tip>
+
+**Known limitations:**
+
+- The guardrail cannot be configured per user or per agent from the UI — changes require administrator access.
+- You can only approve or block the entire tool call; arguments cannot be edited in the dialog.
+- Only one authorization dialog can be pending at a time.
+
+## Managing conversations
+
+Right-click any conversation in the **CONVERSATIONS** sidebar (or click the **...** menu) to access these actions:
+
+| Action | Description |
+|--------|-------------|
+| **Edit** | Rename the conversation |
+| **Pin / Unpin** | Keep the conversation at the top of the list |
+| **Move to** | Move to an existing folder or create a new one |
+| **Make Public** | Share with all project members (irreversible) |
+| **Share** | Copy a direct link to the conversation (team projects only) |
+| **Delete** | Permanently remove the conversation |
+| **Playback** | Step through the conversation without engaging live models |
+
+<Warning>
+  Making a conversation public cannot be reversed — you cannot make a public conversation private again.
+</Warning>
+
+### Playback mode
+
+Playback mode lets you step through an existing conversation turn by turn without sending requests to models or toolkits. This is ideal for demos and debugging.
+
+Activate it by right-clicking a conversation and selecting **Playback**. Use the **Next** and **Previous** controls to advance or go back through messages.

@@ -1,0 +1,68 @@
+---
+title: "Client STDIO"
+description: "Connect Elitea to external tools running as local MCP servers on your machine."
+---
+
+The **Client STDIO** setup lets Elitea act as an MCP client, connecting to MCP servers running locally on your machine. This gives your Elitea agents access to powerful local tools like Playwright (browser automation), GitHub CLI tools, and any other MCP-compatible server.
+
+## Prerequisites
+
+- Python 3.10 or newer ([download](https://www.python.org/downloads/))
+- Node.js ([download](https://nodejs.org/)) — required for most MCP servers like Playwright and GitHub
+- Your **Project ID** (Settings → AI Configuration)
+- Your **Personal Access Token** (Settings → Personal Tokens)
+
+## Installation
+
+<Steps>
+  <Step title="Install pipx and alita-mcp">
+    ```powershell
+    python -m pip install --user pipx
+    python -m pipx ensurepath
+    pipx install alita-mcp
+    ```
+    Restart your terminal after `ensurepath`.
+  </Step>
+  <Step title="Install your MCP server">
+    Install the MCP server you want to use. For example, to install Playwright MCP:
+
+    ```bash
+    npx @playwright/mcp@latest --help
+    ```
+
+    Or GitHub MCP:
+    ```bash
+    npx @modelcontextprotocol/server-github --help
+    ```
+  </Step>
+  <Step title="Add the MCP in Elitea">
+    In Elitea, navigate to **MCPs** in the sidebar and click **+ Create**. Select **Client STDIO** as the type. Configure the command to start your local MCP server, along with any required environment variables (e.g., a GitHub token for the GitHub MCP server).
+  </Step>
+  <Step title="Test the connection">
+    After saving, click **Test Connection**. A green status indicator confirms Elitea can reach your local server.
+  </Step>
+</Steps>
+
+## Using local MCP tools in agents
+
+Once configured, add the MCP as a participant in Chat (`#` → search for your MCP name) or attach it as a toolkit in an agent's configuration. The tools provided by the MCP server will be available to the agent.
+
+**Example tools available via Playwright MCP:**
+- Take screenshots of web pages
+- Click buttons and fill forms
+- Navigate between pages
+- Extract text and data from sites
+
+**Example tools available via GitHub MCP:**
+- Create and list issues
+- Manage pull requests
+- Read file contents from repositories
+
+<CardGroup cols={2}>
+  <Card title="Server STDIO" icon="server" href="/integrations/mcp/server-stdio">
+    Expose Elitea agents as MCP tools for VS Code.
+  </Card>
+  <Card title="Remote MCP" icon="cloud" href="/integrations/mcp/remote-mcp">
+    Connect to a hosted remote MCP server.
+  </Card>
+</CardGroup>

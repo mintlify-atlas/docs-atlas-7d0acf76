@@ -1,0 +1,142 @@
+---
+title: "MCPs (Model Context Protocol)"
+description: "Extend Elitea with MCP servers"
+---
+
+**MCPs** (Model Context Protocol servers) are external tool providers that follow the [MCP specification](https://modelcontextprotocol.io) to expose specialized capabilities to Elitea. Unlike native toolkits — which are built-in integrations configured directly in Elitea — MCPs represent connections to external servers that can provide tools for browser automation, repository operations, API integrations, file system access, and other domain-specific tasks.
+
+Once configured, MCP tools become available to agents, pipelines, and conversations exactly like native toolkit tools.
+
+## MCP server types
+
+Elitea supports two types of MCP connections:
+
+<AccordionGroup>
+  <Accordion title="Server STDIO (local MCPs)">
+    **Local MCPs** are external MCP servers running on your local machine, connected through the **Elitea MCP Client** using STDIO (Standard Input/Output) transport.
+
+    **Key characteristics:**
+    - Run as local processes on your machine
+    - Connected via the Elitea MCP Client desktop application
+    - Automatically discovered when the MCP Client is running
+    - Ideal for development, local file access, and browser automation
+
+    **Common use cases:** Playwright browser automation, local filesystem tools, development environment integrations
+
+    Before creating a local MCP in Elitea, install and configure the Elitea MCP Client on your machine.
+  </Accordion>
+  <Accordion title="Client STDIO (local MCPs via client)">
+    **Client STDIO** MCPs also use the Elitea MCP Client on your local machine, but are configured and managed from within the Elitea platform rather than being auto-discovered. This gives you more control over which local MCP servers are exposed to Elitea.
+  </Accordion>
+  <Accordion title="Remote MCPs">
+    **Remote MCPs** are HTTP/HTTPS-based MCP servers accessible over the network, hosted anywhere reachable by your Elitea instance.
+
+    **Key characteristics:**
+    - No local client installation required
+    - Accessed via HTTP/HTTPS URLs
+    - Support OAuth 2.0 authentication
+    - Ideal for team environments, cloud deployments, and enterprise integrations
+    - Easily shared across teams and projects
+
+    **Common examples:** GitHub MCP, Atlassian MCPs (Jira, Confluence), custom enterprise MCP servers
+  </Accordion>
+</AccordionGroup>
+
+## Adding an MCP
+
+### Adding a local MCP
+
+<Steps>
+  <Step title="Ensure the MCP Client is running">
+    Install and start the Elitea MCP Client on your machine, with the target MCP server configured and connected. If no local servers are available, the creation dialog will show a link to the setup guide.
+  </Step>
+  <Step title="Open the MCPs menu">
+    Click **MCPs** in the left sidebar and click **+ Create**.
+  </Step>
+  <Step title="Select the local MCP server">
+    Choose from the list of available local MCP servers detected by the Elitea MCP Client.
+  </Step>
+  <Step title="Enter details">
+    Provide a descriptive **Name** and optional **Description**.
+  </Step>
+  <Step title="Select tools">
+    In the **TOOLS** section, enable only the tools you need. Enabling only necessary tools improves security and performance.
+  </Step>
+  <Step title="Create">
+    Click **Create**. The MCP card appears in your dashboard with its current connection status.
+  </Step>
+</Steps>
+
+### Adding a remote MCP
+
+<Steps>
+  <Step title="Open the MCPs menu">
+    Click **MCPs** in the left sidebar and click **+ Create**, then select **Remote MCP**.
+  </Step>
+  <Step title="Enter the server details">
+    Provide a **Name**, optional **Description**, and the **Server URL** (HTTP/HTTPS endpoint).
+  </Step>
+  <Step title="Configure authentication">
+    Select the authentication method:
+    - **None** — for public servers
+    - **Headers** — add custom HTTP headers (e.g., `Authorization: Bearer <token>`)
+    - **OAuth 2.0** — enter Client ID and Client Secret; you'll complete the OAuth flow after loading tools
+  </Step>
+  <Step title="Load tools">
+    Click **Load tools** to connect to the server and retrieve the list of available tools. Complete the OAuth flow if prompted.
+  </Step>
+  <Step title="Select tools and create">
+    Choose which tools to enable and click **Create**.
+  </Step>
+</Steps>
+
+## Connection status
+
+MCP cards display their current connection status:
+
+- **Connected** (grey indicator) — active connection; tools are available for use
+- **Disconnected** (orange indicator) — MCP exists but cannot reach the server; tools are unavailable
+
+Check connection status before running workflows that depend on MCP tools. For local MCPs, verify the Elitea MCP Client is running. For remote MCPs, verify the server URL and OAuth token validity.
+
+## Managing MCP configuration
+
+Click any MCP card in the dashboard to open its configuration page. The page uses a two-column layout:
+
+- **Left panel** — name, description, connection settings (remote MCPs), and tool selection
+- **Right panel** — **Test Settings** panel for running tools interactively, with run history accessible via the clock icon (🕐)
+
+From this page you can:
+
+- Update the name and description
+- Enable or disable individual tools
+- Update server URL and authentication credentials (remote MCPs)
+- Test individual tools using the **Test Settings** panel
+- View run history for past test executions
+
+## Making toolkit tools available via MCP
+
+In addition to adding external MCP servers, you can also expose your Elitea **toolkit tools** through an MCP interface. When configuring any toolkit, enable the **Make Tools Available by MCP** checkbox in the **TOOLS** section. This makes the selected toolkit tools accessible to external MCP clients — useful for building integrations that need to call Elitea's toolkit capabilities from outside the platform.
+
+## Using MCPs in workflows
+
+Once an MCP is configured and connected, add it to agents, pipelines, or conversations:
+
+**In an agent:** Open the agent configuration → **TOOLKITS** → click **+MCP** → select the MCP → save.
+
+**In a pipeline:** Open the pipeline configuration → **TOOLKITS** → click **+MCP** → select the MCP → use it in an **MCP** node in the Flow Designer.
+
+**In Chat:** Open a conversation → in the **PARTICIPANTS** panel, click **+** next to **MCPs** → select the MCP.
+
+<Tip>
+You can use multiple MCPs alongside toolkits in the same agent, pipeline, or conversation to build powerful workflows that span both native integrations and external MCP servers.
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="MCP integrations overview" icon="plug" href="/integrations/mcp/overview">
+    Detailed guides for setting up specific MCP servers including GitHub and Atlassian.
+  </Card>
+  <Card title="Toolkits & Credentials" icon="toolbox" href="/features/toolkits-and-credentials">
+    Expose toolkit tools through MCP using the Make Tools Available by MCP option.
+  </Card>
+</CardGroup>

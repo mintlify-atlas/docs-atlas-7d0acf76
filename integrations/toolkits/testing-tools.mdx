@@ -1,0 +1,75 @@
+---
+title: "Testing tools"
+description: "Connect Elitea to TestRail, Xray, Zephyr, TestIO, qTest, ReportPortal, and SonarQube."
+---
+
+Testing toolkits give Elitea agents access to your test management, test automation, and code quality tools — enabling AI-assisted test planning, results analysis, and quality reporting.
+
+## TestRail
+
+The TestRail toolkit connects to TestRail Cloud or Server. Agents can read and create test cases, manage test runs, log results, and index TestRail content for semantic search.
+
+**Authentication:** Use your TestRail URL, username (email), and API key (generated in TestRail → Account → API Keys).
+
+**Available tools:** Get/create test cases and suites, create test runs, add results, search test cases, index test cases.
+
+## Xray Cloud
+
+The Xray Cloud toolkit integrates with Xray for Jira (cloud). Agents can manage tests, test plans, test executions, and defect links. Supports indexing for semantic search over test specifications.
+
+**Authentication:** Use Xray's Client ID and Client Secret from the Xray API token configuration in Jira settings.
+
+**Available tools:** Get/create tests and test plans, manage executions, link defects, index test content.
+
+## Zephyr Scale
+
+The Zephyr Scale toolkit connects to Zephyr Scale for Jira. Agents can read test cases, cycles, and executions, and create or update test content. Supports indexing.
+
+**Authentication:** Use a Zephyr Scale API token from your Jira account settings.
+
+## Zephyr Enterprise
+
+The Zephyr Enterprise toolkit connects to standalone Zephyr Enterprise (not Jira-native). Supports test case and cycle management with indexing.
+
+**Authentication:** Use Zephyr Enterprise URL, username, and password or API token.
+
+## TestIO
+
+The TestIO toolkit connects to TestIO crowd-testing platform. Agents can retrieve test results, bugs, and exploratory testing sessions reported by TestIO testers.
+
+**Authentication:** Use a TestIO API token from your TestIO account settings.
+
+## qTest
+
+The qTest toolkit connects to Tricentis qTest Manager. Agents can read and create test cases, test runs, and defects across qTest projects.
+
+**Authentication:** Use a qTest Bearer token from your qTest account → API & SDK settings.
+
+## ReportPortal
+
+The ReportPortal toolkit connects to ReportPortal for test automation reporting. Agents can query launches, test items, and failure patterns, and retrieve log messages.
+
+**Authentication:** Use a ReportPortal API token from your profile settings.
+
+## Sonar (SonarQube / SonarCloud)
+
+The Sonar toolkit connects to SonarQube or SonarCloud for code quality and security analysis. Agents can retrieve issues, measures, code smells, vulnerabilities, and quality gate status.
+
+**Authentication:**
+- **SonarCloud**: Use a SonarCloud user token
+- **SonarQube**: Use a SonarQube user token and your server URL
+
+**Available tools:** Get project issues (bugs, vulnerabilities, code smells), measure values, quality gate status, hotspots.
+
+<Tip>
+  TestRail, Xray Cloud, Zephyr Scale, and Zephyr Enterprise all support indexing. Index your test cases to enable agents to find relevant tests using natural language queries — useful for impact analysis and test selection.
+</Tip>
+
+<CardGroup cols={2}>
+  <Card title="Toolkit overview" icon="toolbox" href="/integrations/toolkits/overview">
+    See all available Elitea toolkits.
+  </Card>
+  <Card title="Indexing guide" icon="database" href="/how-tos/indexing">
+    Index test cases for AI-powered test discovery.
+  </Card>
+</CardGroup>
